@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stratosyn · W01·U05·L03 · Student Worksheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --void:#06080f;--d1:#0b0f1e;
+  --tx:#dde6f5;--tx2:#8898b8;--tx3:#4a5570;
+  --accent:#f5c842;--accent-soft:rgba(245,200,66,.09);--accent-line:rgba(245,200,66,.22);--accent-glow:rgba(245,200,66,.45);
+  --green:#3effa0;--blue:#38bdf8;--red:#f87171;
+  --hr:.0625rem;
+  --font-d:"Bebas Neue",sans-serif;
+  --font-b:"Syne",sans-serif;
+  --font-m:"DM Mono",ui-monospace,monospace;
+}
+body{background:var(--void);color:var(--tx);font-family:var(--font-m);min-height:100vh;}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(60% 50% at 50% 20%,rgba(245,200,66,.04) 0%,transparent 65%),
+             radial-gradient(80% 60% at 90% 90%,rgba(56,189,248,.03) 0%,transparent 65%);}
+::selection{background:var(--accent);color:var(--void);}
+
+/* ── HEADER ── */
+#hdr{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;
+  background:rgba(6,8,15,.97);border-bottom:var(--hr) solid rgba(255,255,255,.06);
+  backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding:0 1.25rem;}
+#hdr-prog{position:fixed;top:52px;left:0;right:0;z-index:99;height:3px;background:rgba(255,255,255,.04);}
+#hdr-prog-fill{height:100%;background:var(--accent);width:0%;transition:width .55s ease;}
+.brand-lockup{display:flex;align-items:center;gap:.6rem;}
+.brand-mark{display:grid;grid-template-columns:repeat(3,8px);grid-template-rows:repeat(3,8px);gap:1.5px;
+  transform-style:preserve-3d;animation:bfloat 14s ease-in-out infinite;}
+@keyframes bfloat{0%{transform:rotateY(0) rotateX(2.5deg);}33%{transform:rotateY(6deg) rotateX(-1.5deg);}66%{transform:rotateY(-5deg) rotateX(3deg);}100%{transform:rotateY(0) rotateX(2.5deg);}}
+.bsc{background:rgba(221,230,245,.12);}
+.bsc[data-r="2"]{background:var(--accent);box-shadow:0 0 5px var(--accent-glow);animation:scidle 2.8s ease-in-out infinite;}
+@keyframes scidle{0%,100%{opacity:1;}50%{opacity:.72;}}
+.brand-text{display:flex;flex-direction:column;gap:.1rem;border-left:var(--hr) solid rgba(255,255,255,.1);padding-left:.6rem;}
+.brand-name{font-family:var(--font-b);font-weight:800;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;}
+.brand-sub{font-family:var(--font-m);font-size:.4rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);}
+.hdr-right{display:flex;align-items:center;gap:1rem;}
+#hdr-timer{font-family:var(--font-m);font-size:.6rem;letter-spacing:.1em;color:var(--tx2);min-width:40px;}
+.save-dot{width:5px;height:5px;border-radius:50%;background:var(--green);opacity:0;transition:opacity .15s;}
+.save-dot.flash{opacity:1;}
+
+/* ── CONTENT ── */
+#content{padding-top:62px;padding-bottom:5rem;position:relative;z-index:1;}
+.ws-section{max-width:720px;margin:0 auto;padding:3rem clamp(.9rem,4vw,3rem) 4.5rem;border-bottom:var(--hr) solid rgba(255,255,255,.04);}
+.ws-section:last-child{border-bottom:none;}
+.sec-eyebrow{font-family:var(--font-m);font-size:.48rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin-bottom:.45rem;display:flex;align-items:center;gap:.4rem;}
+.sec-eyebrow::before{content:"";width:5px;height:5px;background:currentColor;flex-shrink:0;}
+.sec-title{font-family:var(--font-d);font-size:clamp(2rem,5vw,3.5rem);line-height:.88;letter-spacing:.04em;margin-bottom:.9rem;}
+.sec-intro{font-family:var(--font-m);font-size:.78rem;line-height:1.88;color:rgba(221,230,245,.6);margin-bottom:1.5rem;}
+.sec-intro strong{color:var(--tx);}
+.sec-intro em{color:var(--accent);font-style:normal;}
+
+/* ── STUDENT INFO ── */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem;}
+.info-grid.three{grid-template-columns:1fr 1fr 1fr;}
+.info-field{display:flex;flex-direction:column;gap:.28rem;}
+.info-label{font-family:var(--font-m);font-size:.44rem;letter-spacing:.24em;text-transform:uppercase;color:var(--tx3);}
+.info-input{background:rgba(255,255,255,.03);border:var(--hr) solid rgba(255,255,255,.07);
+  color:var(--tx);font-family:var(--font-m);font-size:.72rem;padding:.55rem .75rem;
+  outline:none;transition:border-color .2s;width:100%;}
+.info-input:focus{border-color:var(--accent-line);}
+select.info-input option{background:var(--d1);}
+
+/* ── BANNERS ── */
+.eq-banner{border:var(--hr) solid var(--accent-line);background:var(--accent-soft);padding:1.1rem 1.3rem;margin:1.25rem 0;}
+.eq-lbl{font-family:var(--font-m);font-size:.44rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem;}
+.eq-q{font-family:var(--font-d);font-size:clamp(1.2rem,3vw,1.75rem);letter-spacing:.03em;color:var(--tx);line-height:1.1;}
+.bridge-banner{background:rgba(255,255,255,.022);border-left:2px solid rgba(255,255,255,.09);
+  padding:.85rem 1rem 0.85rem 1.1rem;margin-bottom:1.5rem;
+  font-family:var(--font-m);font-size:.74rem;color:var(--tx2);line-height:1.75;}
+.bridge-banner strong{color:var(--tx);}
+
+/* ── STAT ROW (timeline) ── */
+.stat-row{display:flex;gap:0;border:var(--hr) solid rgba(255,255,255,.07);margin:1.1rem 0;overflow:hidden;}
+.stat-cell{flex:1;padding:.65rem .8rem;border-right:var(--hr) solid rgba(255,255,255,.06);}
+.stat-cell:last-child{border-right:none;}
+.stat-yr{font-family:var(--font-d);font-size:1.15rem;color:var(--accent);line-height:1;}
+.stat-txt{font-family:var(--font-m);font-size:.56rem;color:var(--tx2);line-height:1.55;margin-top:.2rem;}
+
+/* ── TERM CARDS ── */
+.terms-lbl{font-family:var(--font-m);font-size:.44rem;letter-spacing:.24em;text-transform:uppercase;color:var(--tx3);margin-bottom:.55rem;margin-top:1.75rem;}
+.term-card{border:var(--hr) solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);
+  margin-bottom:.4rem;cursor:pointer;transition:border-color .2s,background .2s;overflow:hidden;}
+.term-card.open{border-color:var(--accent-line);background:rgba(245,200,66,.025);}
+.term-hdr{display:flex;align-items:center;gap:.85rem;padding:.72rem 1rem;}
+.term-num{font-family:var(--font-d);font-size:1.4rem;line-height:1;color:var(--tx3);min-width:1.8rem;transition:color .2s;}
+.term-card.open .term-num{color:var(--accent);}
+.term-name{font-family:var(--font-b);font-size:.78rem;font-weight:700;color:var(--tx);flex:1;}
+.term-arrow{font-family:var(--font-m);font-size:.6rem;color:var(--tx3);transition:transform .25s,color .2s;}
+.term-card.open .term-arrow{transform:rotate(90deg);color:var(--accent);}
+.term-body{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;
+  padding:0 1rem 0 calc(1rem + 1.8rem + .85rem);}
+.term-card.open .term-body{max-height:220px;padding:0 1rem .9rem calc(1rem + 1.8rem + .85rem);}
+.term-def{font-family:var(--font-m);font-size:.71rem;color:rgba(221,230,245,.62);line-height:1.82;}
+.term-def strong{color:var(--tx);}
+.term-def em{color:var(--accent);font-style:normal;}
+
+/* ── MC QUESTIONS ── */
+.mc-block{margin:1.6rem 0;}
+.mc-q-num{font-family:var(--font-m);font-size:.44rem;letter-spacing:.22em;text-transform:uppercase;color:var(--tx3);margin-bottom:.32rem;}
+.mc-q-text{font-family:var(--font-m);font-size:.8rem;color:var(--tx);line-height:1.65;margin-bottom:.65rem;}
+.mc-opts{display:flex;flex-direction:column;gap:.28rem;}
+.mc-opt{display:flex;align-items:flex-start;gap:.8rem;padding:.6rem .9rem;
+  border:var(--hr) solid rgba(255,255,255,.06);background:rgba(255,255,255,.015);
+  cursor:pointer;transition:all .17s;font-family:var(--font-m);font-size:.71rem;color:var(--tx2);line-height:1.5;}
+.mc-opt:hover{border-color:rgba(255,255,255,.12);color:var(--tx);}
+.mc-opt.sel{border-color:var(--accent-line);background:var(--accent-soft);color:var(--tx);}
+.mc-opt-letter{font-family:var(--font-d);font-size:.95rem;color:var(--tx3);min-width:1rem;flex-shrink:0;line-height:1.3;transition:color .17s;}
+.mc-opt.sel .mc-opt-letter{color:var(--accent);}
+
+/* ── GUIDING QUESTION ── */
+.gq-block{margin:1.85rem 0 0;}
+.gq-lbl{font-family:var(--font-m);font-size:.44rem;letter-spacing:.22em;text-transform:uppercase;color:var(--tx3);margin-bottom:.45rem;}
+.gq-prompt{background:rgba(56,189,248,.04);border-left:2px solid rgba(56,189,248,.22);
+  padding:.75rem .95rem;font-family:var(--font-m);font-size:.74rem;
+  color:rgba(221,230,245,.72);line-height:1.75;margin-bottom:.6rem;}
+.gq-prompt strong{color:var(--tx);}
+.gq-textarea{width:100%;min-height:100px;background:rgba(255,255,255,.022);
+  border:var(--hr) solid rgba(255,255,255,.07);color:var(--tx);
+  font-family:var(--font-m);font-size:.74rem;line-height:1.72;
+  padding:.72rem .88rem;resize:vertical;outline:none;transition:border-color .2s;}
+.gq-textarea:focus{border-color:var(--accent-line);}
+.gq-wc{font-family:var(--font-m);font-size:.46rem;letter-spacing:.1em;color:var(--tx3);margin-top:.32rem;text-align:right;}
+.gq-wc.ok{color:var(--green);}
+
+/* ── SYNTHESIS ── */
+.syn-banner{border:var(--hr) solid var(--accent-line);background:var(--accent-soft);padding:1.1rem 1.3rem;margin-bottom:1rem;}
+.syn-lbl{font-family:var(--font-m);font-size:.44rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem;}
+.syn-q-text{font-family:var(--font-d);font-size:clamp(1.1rem,2.5vw,1.5rem);letter-spacing:.03em;color:var(--tx);line-height:1.1;margin-bottom:.55rem;}
+.syn-prompt{font-family:var(--font-m);font-size:.68rem;color:rgba(221,230,245,.52);line-height:1.68;}
+.syn-prompt strong{color:var(--tx2);}
+
+/* ── COPY ── */
+.copy-area{margin-top:2.25rem;}
+#copy-status{display:none;background:rgba(248,113,113,.06);border:var(--hr) solid rgba(248,113,113,.22);padding:.85rem 1rem;margin-bottom:.85rem;}
+#copy-status.vis{display:block;}
+.cs-title{font-family:var(--font-m);font-size:.48rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:.45rem;}
+.cs-item{font-family:var(--font-m);font-size:.67rem;color:rgba(248,113,113,.78);line-height:1.7;padding-left:.3rem;}
+.cs-item::before{content:"✗  ";}
+#copy-btn{width:100%;padding:.85rem 1.2rem;background:rgba(255,255,255,.04);
+  border:var(--hr) solid rgba(255,255,255,.07);color:var(--tx3);
+  font-family:var(--font-m);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  cursor:not-allowed;transition:all .25s;display:flex;align-items:center;justify-content:center;gap:.6rem;}
+#copy-btn.ready{background:var(--accent);color:var(--void);border-color:var(--accent);cursor:pointer;}
+#copy-btn.ready:hover{filter:brightness(1.08);}
+#copy-btn.done{background:var(--green);border-color:var(--green);color:var(--void);cursor:pointer;}
+
+@media(max-width:640px){
+  .info-grid.three{grid-template-columns:1fr 1fr;}
+  .stat-row{flex-wrap:wrap;}
+  .stat-cell{flex:0 0 50%;}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="brand-lockup">
+    <div class="brand-mark">
+      <div class="bsc" data-r="1"></div><div class="bsc" data-r="1"></div><div class="bsc" data-r="1"></div>
+      <div class="bsc" data-r="2"></div><div class="bsc" data-r="2"></div><div class="bsc" data-r="2"></div>
+      <div class="bsc" data-r="3"></div><div class="bsc" data-r="3"></div><div class="bsc" data-r="3"></div>
+    </div>
+    <div class="brand-text">
+      <div class="brand-name">STRATOSYN</div>
+      <div class="brand-sub">W01·U05·L03 · World History</div>
+    </div>
+  </div>
+  <div class="hdr-right">
+    <span id="hdr-timer">00:00</span>
+    <div class="save-dot" id="save-dot"></div>
+  </div>
+</header>
+<div id="hdr-prog"><div id="hdr-prog-fill"></div></div>
+
+<div id="content">
+
+<!-- S0: HOOK -->
+<section class="ws-section" data-section="s0">
+  <div class="sec-eyebrow">Hook &amp; Student Info</div>
+  <div class="sec-title">W01·U05<br>LESSON 03</div>
+  <div class="bridge-banner">
+    <strong>Last session (L02):</strong> You traced how a democracy collapses — Weimar Republic, hyperinflation, Depression, the Enabling Act. You explained the mechanism. Today we move to the next question: while all of that was happening, what were other countries doing? The answer is — mostly watching. Then giving Hitler what he wanted to avoid a fight. We're going to examine whether that was a reasonable decision or one of history's most consequential mistakes.
+  </div>
+  <div class="eq-banner">
+    <div class="eq-lbl">Essential Question · L03</div>
+    <div class="eq-q">Was appeasement a reasonable response — or a failure?</div>
+  </div>
+  <div style="margin-top:1.75rem;">
+    <div class="info-label" style="font-family:var(--font-m);font-size:.44rem;letter-spacing:.24em;text-transform:uppercase;color:var(--tx3);margin-bottom:.65rem;">Your Information</div>
+    <div class="info-grid">
+      <div class="info-field">
+        <div class="info-label">First Name</div>
+        <input class="info-input" id="fn" type="text" placeholder="First name" autocomplete="given-name">
+      </div>
+      <div class="info-field">
+        <div class="info-label">Last Name</div>
+        <input class="info-input" id="ln" type="text" placeholder="Last name" autocomplete="family-name">
+      </div>
+    </div>
+    <div class="info-grid three" style="margin-top:.6rem;">
+      <div class="info-field">
+        <div class="info-label">Class Period</div>
+        <select class="info-input" id="period">
+          <option value="">Select period</option>
+          <option value="Period 1">Period 1</option>
+          <option value="Period 2">Period 2</option>
+          <option value="Period 3">Period 3</option>
+          <option value="Period 4">Period 4</option>
+          <option value="Period 5">Period 5</option>
+          <option value="Period 6">Period 6</option>
+          <option value="Private Session">Private Session</option>
+        </select>
+      </div>
+      <div class="info-field" style="grid-column:span 2;">
+        <div class="info-label">Today's Date</div>
+        <input class="info-input" id="date" type="date">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S1: REARMAMENT & EXPANSION -->
+<section class="ws-section" data-section="s1">
+  <div class="sec-eyebrow">Section 1 of 4</div>
+  <div class="sec-title">REARMAMENT<br>&amp; EXPANSION</div>
+  <div class="sec-intro">Hitler's first moves violated the Treaty of Versailles directly and openly. Each time he acted, Britain and France did <strong>nothing</strong>. By the time they were paying attention, he had already rebuilt a military, absorbed a neighboring country, and was demanding territory from a third. <em>Tap each term to expand it before you answer.</em></div>
+  <div class="stat-row">
+    <div class="stat-cell"><div class="stat-yr">1935</div><div class="stat-txt">Hitler announces the Luftwaffe — explicitly banned by Versailles</div></div>
+    <div class="stat-cell"><div class="stat-yr">1936</div><div class="stat-txt">Rhineland remilitarized — troops march in, no one stops them</div></div>
+    <div class="stat-cell"><div class="stat-yr">1938</div><div class="stat-txt">Anschluss — Germany absorbs Austria with no military resistance</div></div>
+    <div class="stat-cell"><div class="stat-yr">1938</div><div class="stat-txt">Sudetenland demanded — first direct challenge to Czechoslovakia</div></div>
+  </div>
+  <div class="terms-lbl">Key Terms — tap to expand</div>
+  <div class="term-card" data-term="0" onclick="toggleTerm(0)">
+    <div class="term-hdr"><div class="term-num">01</div><div class="term-name">Rearmament</div><div class="term-arrow">▸</div></div>
+    <div class="term-body"><div class="term-def">Germany rebuilding its military after WWI — <em>explicitly forbidden</em> by the Treaty of Versailles. The treaty capped Germany at 100,000 soldiers and banned a navy and air force. By 1936, Germany had 300,000+ troops and a new Luftwaffe. Hitler gambled Britain and France wouldn't stop him. <strong>He was right.</strong></div></div>
+  </div>
+  <div class="term-card" data-term="1" onclick="toggleTerm(1)">
+    <div class="term-hdr"><div class="term-num">02</div><div class="term-name">Anschluss</div><div class="term-arrow">▸</div></div>
+    <div class="term-body"><div class="term-def">German for <em>"joining"</em> — the political union of Germany and Austria in March 1938. German troops entered Austria without a shot fired. Many Austrians cheered. Britain and France issued formal protests. Then did nothing. For Hitler: confirmation. Act boldly, face no consequences.</div></div>
+  </div>
+  <div class="term-card" data-term="2" onclick="toggleTerm(2)">
+    <div class="term-hdr"><div class="term-num">03</div><div class="term-name">Sudetenland</div><div class="term-arrow">▸</div></div>
+    <div class="term-body"><div class="term-def">A region of <em>Czechoslovakia</em> with a large German-speaking population. Hitler demanded it in 1938, claiming he was protecting Germans abroad. Czechoslovakia refused. But it wasn't really Czechoslovakia's decision to make — <strong>Britain and France would negotiate on their behalf</strong>. The country whose territory was on the table wasn't invited to the table.</div></div>
+  </div>
+  <div class="mc-block">
+    <div class="mc-q-num">Question 1 of 11</div>
+    <div class="mc-q-text">What did Hitler do in 1936 that directly violated the Treaty of Versailles?</div>
+    <div class="mc-opts" data-qid="q1">
+      <div class="mc-opt" data-val="A" onclick="selectMC('q1','A',this)"><div class="mc-opt-letter">A</div>Invaded Poland</div>
+      <div class="mc-opt" data-val="B" onclick="selectMC('q1','B',this)"><div class="mc-opt-letter">B</div>Remilitarized the Rhineland</div>
+      <div class="mc-opt" data-val="C" onclick="selectMC('q1','C',this)"><div class="mc-opt-letter">C</div>Annexed Austria in the Anschluss</div>
+      <div class="mc-opt" data-val="D" onclick="selectMC('q1','D',this)"><div class="mc-opt-letter">D</div>Signed the Munich Agreement</div>
+    </div>
+  </div>
+  <div class="mc-block">
+    <div class="mc-q-num">Question 2 of 11</div>
+    <div class="mc-q-text">What was the Anschluss?</div>
+    <div class="mc-opts" data-qid="q2">
+      <div class="mc-opt" data-val="A" onclick="selectMC('q2','A',this)"><div class="mc-opt-letter">A</div>A German military strategy for rapid warfare</div>
+      <div class="mc-opt" data-val="B" onclick="selectMC('q2','B',this)"><div class="mc-opt-letter">B</div>Hitler's economic recovery plan for Germany</div>
+      <div class="mc-opt" data-val="C" onclick="selectMC('q2','C',this)"><div class="mc-opt-letter">C</div>The political union of Germany and Austria in 1938</div>
+      <div class="mc-opt" data-val="D" onclick="selectMC('q2','D',this)"><div class="mc-opt-letter">D</div>A peace treaty between Germany and Britain</div>
+    </div>
+  </div>
+  <div class="mc-block">
+    <div class="mc-q-num">Question 3 of 11</div>
+    <div class="mc-q-text">The Sudetenland, which Hitler demanded in 1938, was a region of which country?</div>
+    <div class="mc-opts" data-qid="q3">
+      <div class="mc-opt" data-val="A" onclick="selectMC('q3','A',this)"><div class="mc-opt-letter">A</div>Poland</div>
+      <div class="mc-opt" data-val="B" onclick="selectMC('q3','B',this)"><div class="mc-opt-letter">B</div>Austria</div>
+      <div class="mc-opt" data-val="C" onclick="selectMC('q3','C',this)"><div class="mc-opt-letter">C</div>France</div>
+      <div class="mc-opt" data-val="D" onclick="selectMC('q3','D',this)"><div class="mc-opt-letter">D</div>Czechoslovakia</div>
+    </div>
+  </div>
+  <div class="gq-block">
+    <div class="gq-lbl">Guiding Question — Section 1</div>
+    <div class="gq-prompt">Hitler violated the Treaty of Versailles multiple times before 1939 — remilitarizing the Rhineland, creating the Luftwaffe, absorbing Austria — and Britain and France did nothing each time. <strong>Why do you think they chose not to act?</strong> Consider what they knew, what they feared, and what they had just lived through.</div>
+    <textarea class="gq-textarea" id="gq1" placeholder="Write your response here — minimum 10 words..." oninput="updateGQ('gq1')"></textarea>
+    <div class="gq-wc" id="gq1-wc">0 / 10 words minimum</div>
+  </div>
+</section>
+
+<!-- S2: APPEASEMENT -->
+<section class="ws-section" data-section="s2">
+  <div class="sec-eyebrow">Section 2 of 4</div>
+  <div class="sec-title">APPEASEMENT</div>
+  <div class="sec-intro">Britain and France had a strategy. They called it <em>appeasement</em> — give Hitler measured concessions to satisfy him before he starts an unwinnable war. The logic was not irrational. The execution was catastrophic. <em>Tap each term before answering.</em></div>
+  <div class="terms-lbl">Key Terms — tap to expand</div>
+  <div class="term-card" data-term="3" onclick="toggleTerm(3)">
+    <div class="term-hdr"><div class="term-num">04</div><div class="term-name">Appeasement</div><div class="term-arrow">▸</div></div>
+    <div class="term-body"><div class="term-def">The policy of making <em>concessions to an aggressive power</em> in order to avoid conflict. The logic: give Hitler something reasonable, show willingness to negotiate, and he'll stop expanding. The failure: every concession confirmed that his aggression had no consequences — which made the next demand larger.</div></div>
+  </div>
+  <div class="term-card" data-term="4" onclick="toggleTerm(4)">
+    <div class="term-hdr"><div class="term-num">05</div><div class="term-name">Munich Agreement</div><div class="term-arrow">▸</div></div>
+    <div class="term-body"><div class="term-def">Signed September 1938. Britain, France, Italy, and Germany agreed to give Hitler the Sudetenland — in exchange for a promise of no further expansion. <em>Czechoslovakia was not invited.</em> The country whose land was being negotiated had no voice. Hitler promised this was his last territorial demand. Six months later he took the rest of Czechoslovakia.</div></div>
+  </div>
+  <div class="term-card" data-term="5" onclick="toggleTerm(5)">
+    <div class="term-hdr"><div class="term-num">06</div><div class="term-name">Neville Chamberlain</div><div class="term-arrow">▸</div></div>
+    <div class="term-body"><div class="term-def">British Prime Minister 1937–1940. The face of appeasement. He returned from Munich waving the signed agreement and declared <em>"peace in our time."</em> He genuinely believed he had prevented a war. He was wrong. When Germany invaded Poland the following year, Chamberlain resigned. <strong>Churchill replaced him.</strong></div></div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-cell"><div class="stat-yr">Sep '38</div><div class="stat-txt">Munich Agreement — Sudetenland handed over</div></div>
+    <div class="stat-cell"><div class="stat-yr">Mar '39</div><div class="stat-txt">Hitler takes the rest of Czechoslovakia — breaks Munich promise</div></div>
+    <div class="stat-cell"><div class="stat-yr">Sep 1 '39</div><div class="stat-txt">Germany invades Poland — WWII begins</div></div>
+    <div class="stat-cell"><div class="stat-yr">Sep 3 '39</div><div class="stat-txt">Britain and France declare war on Germany</div></div>
+  </div>
+  <div class="mc-block">
+    <div class="mc-q-num">Question 4 of 11</div>
+    <div class="mc-q-text">What was the Munich Agreement of 1938?</div>
+    <div class="mc-opts" data-qid="q4">
+      <div class="mc-opt" data-val="A" onclick="selectMC('q4','A',this)"><div class="mc-opt-letter">A</div>A declaration of war against Germany by Britain and France</div>
+      <div class="mc-opt" data-val="B" onclick="selectMC('q4','B',this)"><div class="mc-opt-letter">B</div>A peace deal giving Hitler the Sudetenland in exchange for no further expansion</div>
+      <div class="mc-opt" data-val="C" onclick="selectMC('q4','C',this)"><div class="mc-opt-letter">C</div>A military alliance between Britain and France against Germany</div>
+      <div class="mc-opt" data-val="D" onclick="selectMC('q4','D',this)"><div class="mc-opt-letter">D</div>Germany's agreement to reduce its army to Versailles limits</div>
+    </div>
+  </div>
+  <div class="mc-block">
+    <div class="mc-q-num">Question 5 of 11</div>
+    <div class="mc-q-text">Who was the British Prime Minister who signed the Munich Agreement and declared "peace in our time"?</div>
+    <div class="mc-opts" data-qid="q5">
+      <div class="mc-opt" data-val="A" onclick="selectMC('q5','A',this)"><div class="mc-opt-letter">A</div>Winston Churchill</div>
+      <div class="mc-opt" data-val="B" onclick="selectMC('q5','B',this)"><div class="mc-opt-letter">B</div>Clement Attlee</div>
+      <div class="mc-opt" data-val="C" onclick="selectMC('q5','C',this)"><div class="mc-opt-letter">C</div>Neville Chamberlain</div>
+      <div class="mc-opt" data-val="D" onclick="selectMC('q5','D',this)"><div class="mc-opt-letter">D</div>David Lloyd George</div>
+    </div>
+  </div>
+  <div class="mc-block">
+    <div class="mc-q-num">Question 6 of 11</div>
+    <div class="mc-q-text">Which of the following best describes the policy of appeasement?</div>
+    <div class="mc-opts" data-qid="q6">
+      <div class="mc-opt" data-val="A" onclick="selectMC('q6','A',this)"><div class="mc-opt-letter">A</div>Using military force early to stop aggressive expansion before it escalates</div>
+      <div class="mc-opt" data-val="B" onclick="selectMC('q6','B',this)"><div class="mc-opt-letter">B</div>Forming military alliances to deter and contain an aggressor</div>
+      <div class="mc-opt" data-val="C" onclick="selectMC('q6','C',this)"><div class="mc-opt-letter">C</div>Making concessions to an aggressive power in order to avoid conflict</div>
+      <div class="mc-opt" data-val="D" onclick="selectMC('q6','D',this)"><div class="mc-opt-letter">D</div>Imposing economic sanctions to weaken an aggressor without military action</div>
+    </div>
+  </div>
+  <div class="gq-block">
+    <div class="gq-lbl">Guiding Question — Section 2</div>
+    <div class="gq-prompt">Chamberlain gave Hitler the Sudetenland to avoid war — and he genuinely believed it worked. Using what you know about what came next, <strong>was this a reasonable decision at the time, or a catastrophic mistake?</strong> You can argue either side — but you need to use evidence.</div>
+    <textarea class="gq-textarea" id="gq2" placeholder="Write your response here — minimum 10 words..." oninput="updateGQ('gq2')"></textarea>
+    <div class="gq-wc" id="gq2-wc">0 / 10 words minimum</div>
+  </div>
+</section>
+
+<!-- S3: WAR BEGINS -->
+<section class="ws-section" data-section="s3">
+  <div class="sec-eyebrow">Section 3 of 4</div>
+  <div class="sec-title">WAR BEGINS</div>
+  <div class="sec-intro">On September 1, 1939, Germany invaded Poland. Two days later, Britain and France declared war. Appeasement was over. The war they had spent two years trying to avoid had started anyway — except now Germany was <strong>stronger, better armed, and had already absorbed two countries</strong>. The cost of waiting was paid in full. <em>Tap each term before answering.</em></div>
+  <div class="terms-lbl">Key Terms — tap to expand</div>
+  <div class="term-card" data-term="6" onclick="toggleTerm(6)">
+    <div class="term-hdr"><div class="term-num">07</div><div class="term-name">Blitzkrieg</div><div class="term-arrow">▸</div></div>
+    <div class="term-body"><div class="term-def">German for <em>"lightning war."</em> A strategy combining fast-moving Panzer tanks, Stuka dive-bombers, and motorized infantry — coordinated to break through enemy lines so fast the enemy couldn't regroup. France had one of Europe's largest armies. <strong>It fell in six weeks.</strong> The speed was the weapon.</div></div>
+  </div>
+  <div class="term-card" data-term="7" onclick="toggleTerm(7)">
+    <div class="term-hdr"><div class="term-num">08</div><div class="term-name">Dunkirk</div><div class="term-arrow">▸</div></div>
+    <div class="term-body"><div class="term-def">May–June 1940. German forces surrounded 400,000 Allied troops on the beaches of northern France. In a nine-day emergency operation, <em>338,000 soldiers</em> were evacuated across the English Channel — in warships, fishing boats, pleasure crafts, anything that floated. Churchill called it a "miracle of deliverance." He also called it a <em>"colossal military disaster."</em> Both were true.</div></div>
+  </div>
+  <div class="mc-block">
+    <div class="mc-q-num">Question 7 of 11</div>
+    <div class="mc-q-text">What event officially started World War II in Europe?</div>
+    <div class="mc-opts" data-qid="q7">
+      <div class="mc-opt" data-val="A" onclick="selectMC('q7','A',this)"><div class="mc-opt-letter">A</div>Germany's remilitarization of the Rhineland in 1936</div>
+      <div class="mc-opt" data-val="B" onclick="selectMC('q7','B',this)"><div class="mc-opt-letter">B</div>Japan's attack on Pearl Harbor in 1941</div>
+      <div class="mc-opt" data-val="C" onclick="selectMC('q7','C',this)"><div class="mc-opt-letter">C</div>Germany's invasion of Poland on September 1, 1939</div>
+      <div class="mc-opt" data-val="D" onclick="selectMC('q7','D',this)"><div class="mc-opt-letter">D</div>The Luftwaffe's bombing campaign against London</div>
+    </div>
+  </div>
+  <div class="mc-block">
+    <div class="mc-q-num">Question 8 of 11</div>
+    <div class="mc-q-text">What made Blitzkrieg so effective against France in 1940?</div>
+    <div class="mc-opts" data-qid="q8">
+      <div class="mc-opt" data-val="A" onclick="selectMC('q8','A',this)"><div class="mc-opt-letter">A</div>It relied on long sieges that exhausted French defenders over months</div>
+      <div class="mc-opt" data-val="B" onclick="selectMC('q8','B',this)"><div class="mc-opt-letter">B</div>It used chemical weapons that France had no defense against</div>
+      <div class="mc-opt" data-val="C" onclick="selectMC('q8','C',this)"><div class="mc-opt-letter">C</div>It combined tanks, aircraft, and infantry to break lines before the enemy could regroup</div>
+      <div class="mc-opt" data-val="D" onclick="selectMC('q8','D',this)"><div class="mc-opt-letter">D</div>It attacked from multiple countries simultaneously, creating a three-front war</div>
+    </div>
+  </div>
+  <div class="mc-block">
+    <div class="mc-q-num">Question 9 of 11</div>
+    <div class="mc-q-text">What was the significance of the Dunkirk evacuation in May–June 1940?</div>
+    <div class="mc-opts" data-qid="q9">
+      <div class="mc-opt" data-val="A" onclick="selectMC('q9','A',this)"><div class="mc-opt-letter">A</div>It was the first major Allied military victory against Germany</div>
+      <div class="mc-opt" data-val="B" onclick="selectMC('q9','B',this)"><div class="mc-opt-letter">B</div>It allowed 338,000 Allied troops to escape capture from France</div>
+      <div class="mc-opt" data-val="C" onclick="selectMC('q9','C',this)"><div class="mc-opt-letter">C</div>It marked the moment the United States formally entered the war</div>
+      <div class="mc-opt" data-val="D" onclick="selectMC('q9','D',this)"><div class="mc-opt-letter">D</div>It was Germany's first significant military defeat of the war</div>
+    </div>
+  </div>
+  <div class="gq-block">
+    <div class="gq-lbl">Guiding Question — Section 3</div>
+    <div class="gq-prompt">After Dunkirk, Germany had defeated France and Britain stood essentially alone — no major ally, a battered army, Germany in control of continental Europe. <strong>What do you think Britain's realistic options were at that moment?</strong> Think through the actual choices, not just the one you know they made.</div>
+    <textarea class="gq-textarea" id="gq3" placeholder="Write your response here — minimum 10 words..." oninput="updateGQ('gq3')"></textarea>
+    <div class="gq-wc" id="gq3-wc">0 / 10 words minimum</div>
+  </div>
+</section>
+
+<!-- S4: ALLIED RESPONSE -->
+<section class="ws-section" data-section="s4">
+  <div class="sec-eyebrow">Section 4 of 4</div>
+  <div class="sec-title">ALLIED<br>RESPONSE</div>
+  <div class="sec-intro">Britain stood alone. One man said no — and meant it. And an ocean away, a country still officially at peace figured out how to help without going to war. The year between Dunkirk and Pearl Harbor is where the war's outcome was actually decided. <em>Tap each term before answering.</em></div>
+  <div class="terms-lbl">Key Terms — tap to expand</div>
+  <div class="term-card" data-term="8" onclick="toggleTerm(8)">
+    <div class="term-hdr"><div class="term-num">09</div><div class="term-name">Winston Churchill</div><div class="term-arrow">▸</div></div>
+    <div class="term-body"><div class="term-def">Became British Prime Minister May 10, 1940 — <em>the same day Germany invaded France.</em> He had opposed appeasement for years and been ignored. His first speech as PM: <strong>"I have nothing to offer but blood, toil, tears and sweat."</strong> He refused all peace negotiations with Hitler. The Battle of Britain was fought and won under his leadership.</div></div>
+  </div>
+  <div class="term-card" data-term="9" onclick="toggleTerm(9)">
+    <div class="term-hdr"><div class="term-num">10</div><div class="term-name">Lend-Lease Act</div><div class="term-arrow">▸</div></div>
+    <div class="term-body"><div class="term-def">March 1941. The U.S. agreed to supply Britain and the Allies with weapons, ammunition, food, and oil — <em>on credit, without the U.S. entering the war.</em> Roosevelt explained it with an analogy: if your neighbor's house is on fire, you lend them your garden hose. You don't sell it — you lend it. It kept Britain fighting when it had almost nothing left.</div></div>
+  </div>
+  <div class="mc-block">
+    <div class="mc-q-num">Question 10 of 11</div>
+    <div class="mc-q-text">Who became British Prime Minister in May 1940, replacing Chamberlain?</div>
+    <div class="mc-opts" data-qid="q10">
+      <div class="mc-opt" data-val="A" onclick="selectMC('q10','A',this)"><div class="mc-opt-letter">A</div>Anthony Eden</div>
+      <div class="mc-opt" data-val="B" onclick="selectMC('q10','B',this)"><div class="mc-opt-letter">B</div>Clement Attlee</div>
+      <div class="mc-opt" data-val="C" onclick="selectMC('q10','C',this)"><div class="mc-opt-letter">C</div>Franklin Roosevelt</div>
+      <div class="mc-opt" data-val="D" onclick="selectMC('q10','D',this)"><div class="mc-opt-letter">D</div>Winston Churchill</div>
+    </div>
+  </div>
+  <div class="mc-block">
+    <div class="mc-q-num">Question 11 of 11</div>
+    <div class="mc-q-text">What was the primary purpose of the U.S. Lend-Lease Act of 1941?</div>
+    <div class="mc-opts" data-qid="q11">
+      <div class="mc-opt" data-val="A" onclick="selectMC('q11','A',this)"><div class="mc-opt-letter">A</div>To formally declare war on Germany on behalf of the United States</div>
+      <div class="mc-opt" data-val="B" onclick="selectMC('q11','B',this)"><div class="mc-opt-letter">B</div>To supply Britain and the Allies with military equipment without the U.S. entering the war</div>
+      <div class="mc-opt" data-val="C" onclick="selectMC('q11','C',this)"><div class="mc-opt-letter">C</div>To create a formal military alliance between Britain and the United States</div>
+      <div class="mc-opt" data-val="D" onclick="selectMC('q11','D',this)"><div class="mc-opt-letter">D</div>To impose trade sanctions on Germany and Japan</div>
+    </div>
+  </div>
+  <div class="gq-block">
+    <div class="gq-lbl">Guiding Question — Section 4</div>
+    <div class="gq-prompt">Churchill refused to negotiate with Hitler even when Britain stood alone, outnumbered, and exhausted. <strong>Was this courage, recklessness, or necessity?</strong> Make an actual argument — not just a description of what happened. Pick a position and defend it.</div>
+    <textarea class="gq-textarea" id="gq4" placeholder="Write your response here — minimum 10 words..." oninput="updateGQ('gq4')"></textarea>
+    <div class="gq-wc" id="gq4-wc">0 / 10 words minimum</div>
+  </div>
+</section>
+
+<!-- S5: SYNTHESIS -->
+<section class="ws-section" data-section="s5">
+  <div class="sec-eyebrow">Synthesis &amp; Submission</div>
+  <div class="sec-title">FINAL<br>RESPONSE</div>
+  <div class="syn-banner">
+    <div class="syn-lbl">Essential Question · L03</div>
+    <div class="syn-q-text">Was appeasement a reasonable response — or a failure?</div>
+    <div class="syn-prompt">Write a structured argument. Your response must include: <strong>(1) a clear claim</strong> that directly answers the question · <strong>(2) at least two specific pieces of evidence</strong> from today's lesson · <strong>(3) reasoning</strong> that explains how your evidence supports your claim. Minimum 25 words.</div>
+  </div>
+  <textarea class="gq-textarea" id="eq" style="min-height:180px;" placeholder="Your argument: claim → evidence → reasoning..." oninput="updateEQ()"></textarea>
+  <div class="gq-wc" id="eq-wc">0 / 25 words minimum</div>
+  <div class="copy-area">
+    <div id="copy-status"></div>
+    <button id="copy-btn" onclick="copyWork()">🔒 Complete all sections to unlock</button>
+  </div>
+</section>
+</div>
+
+<script>
+const LS_KEY='strat_w01_u05_l03_wh_v1';
+const QUESTIONS={
+  q1:{text:"What did Hitler do in 1936 that directly violated the Treaty of Versailles?",opts:{A:"Invaded Poland",B:"Remilitarized the Rhineland",C:"Annexed Austria in the Anschluss",D:"Signed the Munich Agreement"}},
+  q2:{text:"What was the Anschluss?",opts:{A:"A German military strategy for rapid warfare",B:"Hitler's economic recovery plan for Germany",C:"The political union of Germany and Austria in 1938",D:"A peace treaty between Germany and Britain"}},
+  q3:{text:"The Sudetenland, which Hitler demanded in 1938, was a region of which country?",opts:{A:"Poland",B:"Austria",C:"France",D:"Czechoslovakia"}},
+  q4:{text:"What was the Munich Agreement of 1938?",opts:{A:"A declaration of war against Germany by Britain and France",B:"A peace deal giving Hitler the Sudetenland in exchange for no further expansion",C:"A military alliance between Britain and France against Germany",D:"Germany's agreement to reduce its army to Versailles limits"}},
+  q5:{text:"Who was the British Prime Minister who signed the Munich Agreement?",opts:{A:"Winston Churchill",B:"Clement Attlee",C:"Neville Chamberlain",D:"David Lloyd George"}},
+  q6:{text:"Which of the following best describes the policy of appeasement?",opts:{A:"Using military force early to stop aggressive expansion",B:"Forming military alliances to deter and contain an aggressor",C:"Making concessions to an aggressive power in order to avoid conflict",D:"Imposing economic sanctions to weaken an aggressor"}},
+  q7:{text:"What event officially started World War II in Europe?",opts:{A:"Germany's remilitarization of the Rhineland in 1936",B:"Japan's attack on Pearl Harbor in 1941",C:"Germany's invasion of Poland on September 1, 1939",D:"The Luftwaffe's bombing campaign against London"}},
+  q8:{text:"What made Blitzkrieg so effective against France in 1940?",opts:{A:"It relied on long sieges that exhausted French defenders",B:"It used chemical weapons France had no defense against",C:"It combined tanks, aircraft, and infantry to break lines before the enemy could regroup",D:"It attacked from multiple countries simultaneously"}},
+  q9:{text:"What was the significance of the Dunkirk evacuation?",opts:{A:"It was the first major Allied military victory against Germany",B:"It allowed 338,000 Allied troops to escape capture from France",C:"It marked the moment the United States formally entered the war",D:"It was Germany's first significant military defeat"}},
+  q10:{text:"Who became British Prime Minister in May 1940, replacing Chamberlain?",opts:{A:"Anthony Eden",B:"Clement Attlee",C:"Franklin Roosevelt",D:"Winston Churchill"}},
+  q11:{text:"What was the primary purpose of the U.S. Lend-Lease Act of 1941?",opts:{A:"To formally declare war on Germany",B:"To supply Britain and the Allies with military equipment without the U.S. entering the war",C:"To create a formal military alliance between Britain and the U.S.",D:"To impose trade sanctions on Germany and Japan"}}
+};
+const GQ_QUESTIONS={
+  gq1:"Hitler violated the Treaty of Versailles multiple times before 1939 and Britain and France did nothing each time. Why do you think they chose not to act?",
+  gq2:"Chamberlain gave Hitler the Sudetenland to avoid war. Was this a reasonable decision at the time, or a catastrophic mistake?",
+  gq3:"After Dunkirk, Britain stood essentially alone. What do you think Britain's realistic options were at that moment?",
+  gq4:"Churchill refused to negotiate with Hitler even when Britain stood alone. Was this courage, recklessness, or necessity?"
+};
+let state={
+  version:1,firstName:'',lastName:'',period:'',date:'',
+  startTime:null,submitTime:null,termClicks:[],
+  answers:{q1:null,q2:null,q3:null,q4:null,q5:null,q6:null,q7:null,q8:null,q9:null,q10:null,q11:null},
+  firstAnswers:{q1:null,q2:null,q3:null,q4:null,q5:null,q6:null,q7:null,q8:null,q9:null,q10:null,q11:null},
+  gq:{gq1:'',gq2:'',gq3:'',gq4:''},eq:'',sectionEntries:{}
+};
+let elapsedMs=0,timerRunning=false,timerIv=null;
+function loadState(){try{const s=JSON.parse(localStorage.getItem(LS_KEY));if(s&&s.version===1)state=s;}catch(e){}}
+function saveState(){localStorage.setItem(LS_KEY,JSON.stringify(state));flashSave();}
+function flashSave(){const d=document.getElementById('save-dot');d.classList.add('flash');setTimeout(()=>d.classList.remove('flash'),600);}
+function startTimer(){if(!timerRunning){timerRunning=true;timerIv=setInterval(()=>{elapsedMs+=1000;updateTimerDisplay();},1000);}}
+function firstInteraction(){if(!state.startTime){state.startTime=Date.now();saveState();}startTimer();}
+function updateTimerDisplay(){const t=Math.floor(elapsedMs/1000);const m=Math.floor(t/60);const s=t%60;document.getElementById('hdr-timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+function restoreTimer(){if(state.startTime){elapsedMs=state.submitTime?state.submitTime-state.startTime:Date.now()-state.startTime;updateTimerDisplay();if(!state.submitTime)startTimer();}}
+function toggleTerm(idx){const card=document.querySelector(`.term-card[data-term="${idx}"]`);if(!card)return;card.classList.toggle('open');if(!state.termClicks.includes(idx)){state.termClicks.push(idx);saveState();}firstInteraction();}
+function selectMC(qid,val,el){firstInteraction();if(!state.firstAnswers[qid])state.firstAnswers[qid]=val;state.answers[qid]=val;document.querySelectorAll(`.mc-opts[data-qid="${qid}"] .mc-opt`).forEach(o=>o.classList.remove('sel'));el.classList.add('sel');saveState();updateProgress();checkCopyReady();}
+function countWords(s){return s.trim().split(/\s+/).filter(w=>w.length>0).length;}
+function updateGQ(id){firstInteraction();state.gq[id]=document.getElementById(id).value;const wc=countWords(state.gq[id]);const el=document.getElementById(id+'-wc');el.textContent=wc+' / 10 words minimum';el.classList.toggle('ok',wc>=10);saveState();updateProgress();checkCopyReady();}
+function updateEQ(){firstInteraction();state.eq=document.getElementById('eq').value;const wc=countWords(state.eq);const el=document.getElementById('eq-wc');el.textContent=wc+' / 25 words minimum';el.classList.toggle('ok',wc>=25);saveState();updateProgress();checkCopyReady();}
+function updateProgress(){let done=0,total=19;Object.values(state.answers).forEach(v=>{if(v)done++;});['gq1','gq2','gq3','gq4'].forEach(g=>{if(countWords(state.gq[g])>=10)done++;});if(countWords(state.eq)>=25)done++;if(state.firstName.trim()&&state.lastName.trim())done++;if(state.period)done++;if(state.date)done++;document.getElementById('hdr-prog-fill').style.width=Math.min(100,Math.round(done/total*100))+'%';}
+function checkCopyReady(){const missing=[];if(!state.firstName.trim())missing.push('First name');if(!state.lastName.trim())missing.push('Last name');if(!state.period)missing.push('Class period');Object.keys(state.answers).forEach(q=>{if(!state.answers[q])missing.push('Answer for '+q.toUpperCase());});['gq1','gq2','gq3','gq4'].forEach((g,i)=>{if(countWords(state.gq[g])<10)missing.push('Guiding Question '+(i+1)+' response (10+ words)');});if(countWords(state.eq)<25)missing.push('Final synthesis argument (25+ words)');const statusEl=document.getElementById('copy-status');const btn=document.getElementById('copy-btn');if(missing.length===0){statusEl.style.display='none';btn.disabled=false;btn.className='ready';btn.textContent='⎘ Copy & Submit Worksheet';return true;}statusEl.style.display='block';statusEl.innerHTML='<div class="cs-title">Complete these to unlock:</div>'+missing.slice(0,6).map(m=>`<div class="cs-item">${m}</div>`).join('')+(missing.length>6?`<div class="cs-item">+ ${missing.length-6} more...</div>`:'');btn.disabled=true;btn.className='';btn.textContent='🔒 Complete all sections to unlock';return false;}
+function fmtTime(ms){const s=Math.floor(ms/1000);return Math.floor(s/60)+'m '+(s%60)+'s';}
+function fmtTs(ts){if(!ts)return '—';return new Date(ts).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',hour12:true});}
+function fmtDate(d){if(!d)return 'Not provided';const p=d.split('-');const months=['January','February','March','April','May','June','July','August','September','October','November','December'];return months[parseInt(p[1])-1]+' '+parseInt(p[2])+', '+p[0];}
+function copyWork(){if(!checkCopyReady())return;state.submitTime=Date.now();saveState();const full=(state.firstName+' '+state.lastName).trim();const dur=fmtTime(state.submitTime-state.startTime);const eq56='═'.repeat(56);let out='';out+=`To: Mr. Sharp — coltonsharp@alaschools.org\nSubject: W01·U05·L03 · WWII: Hitler's Aggression · ${full}\n\nMr. Sharp,\n\nPlease find my completed W01·U05·L03 worksheet below.\n\n`;out+=eq56+'\n';out+=`STUDENT : ${full}\nCLASS   : ${state.period}\nDATE    : ${fmtDate(state.date)}\nLESSON  : 9th Grade World History · W01·U05·L03 — WWII: Hitler's Aggression and the Allied Response\nTIME ON TASK: ${dur}\n`;out+=eq56+'\n\n';
+const secs=[{label:'SECTION 1 — REARMAMENT & EXPANSION',qs:['q1','q2','q3'],gq:'gq1'},{label:'SECTION 2 — APPEASEMENT',qs:['q4','q5','q6'],gq:'gq2'},{label:'SECTION 3 — WAR BEGINS',qs:['q7','q8','q9'],gq:'gq3'},{label:'SECTION 4 — ALLIED RESPONSE',qs:['q10','q11'],gq:'gq4'}];
+secs.forEach(sec=>{const pad='─'.repeat(Math.max(0,42-sec.label.length));out+=`──── ${sec.label} ${pad}\n\n`;sec.qs.forEach(qid=>{const q=QUESTIONS[qid];const ans=state.answers[qid];const first=state.firstAnswers[qid];const changed=(first&&first!==ans)?` [changed from ${first}]`:'';out+=`${qid.toUpperCase()} · ${q.text}\nAnswer: ${ans} · ${q.opts[ans]}${changed}\n\n`;});out+=`Guiding Question:\n${GQ_QUESTIONS[sec.gq]}\n\nResponse:\n${state.gq[sec.gq]}\n\n`;});
+out+=eq56+'\n──── SYNTHESIS — ESSENTIAL QUESTION '+'─'.repeat(19)+'\n\nWas appeasement a reasonable response — or a failure?\n\nResponse:\n'+state.eq+'\n\n'+eq56+'\n';out+='ENGAGEMENT METRICS\n'+'─'.repeat(44)+'\n';out+=`Session started   : ${fmtTs(state.startTime)}\nSubmitted at      : ${fmtTs(state.submitTime)}\nTime on task      : ${dur}\nTerms expanded    : ${state.termClicks.length}/10\nMC answered       : ${Object.values(state.answers).filter(v=>v).length}/11\n`;out+=eq56+'\nSent via Stratosyn · W01·U05·L03 · World History · ALA Room 501 · Mr. Sharp';
+navigator.clipboard.writeText(out).then(()=>{const btn=document.getElementById('copy-btn');btn.className='done';btn.textContent='✓ Copied — Paste into Canvas Text Entry';setTimeout(()=>{btn.className='ready';btn.textContent='⎘ Copy & Submit Worksheet';},5000);}).catch(()=>alert('Copy failed. Please select all and copy manually.'));}
+function restoreUI(){document.getElementById('fn').value=state.firstName;document.getElementById('ln').value=state.lastName;document.getElementById('period').value=state.period;document.getElementById('date').value=state.date;Object.keys(state.answers).forEach(qid=>{const val=state.answers[qid];if(val){const opt=document.querySelector(`.mc-opts[data-qid="${qid}"] .mc-opt[data-val="${val}"]`);if(opt)opt.classList.add('sel');}});['gq1','gq2','gq3','gq4'].forEach(id=>{const el=document.getElementById(id);if(el){el.value=state.gq[id]||'';updateGQ(id);}});const eqEl=document.getElementById('eq');if(eqEl){eqEl.value=state.eq||'';updateEQ();}updateProgress();checkCopyReady();restoreTimer();}
+['fn','ln'].forEach(id=>{document.getElementById(id).addEventListener('input',e=>{firstInteraction();if(id==='fn')state.firstName=e.target.value;else state.lastName=e.target.value;saveState();updateProgress();checkCopyReady();});});
+document.getElementById('period').addEventListener('change',e=>{firstInteraction();state.period=e.target.value;saveState();updateProgress();checkCopyReady();});
+document.getElementById('date').addEventListener('change',e=>{firstInteraction();state.date=e.target.value;saveState();});
+const secObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const id=e.target.dataset.section;if(id&&!state.sectionEntries[id]){state.sectionEntries[id]=Date.now();saveState();}}});},{threshold:.15});
+document.querySelectorAll('[data-section]').forEach(s=>secObs.observe(s));
+loadState();restoreUI();
+</script>
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stratosyn · W01·U05·L03 · Teacher Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+:root{
+  --void:#06080f;--d1:#0b0f1e;
+  --tx:#dde6f5;--tx2:#8898b8;--tx3:#4a5570;
+  --accent:#f5c842;--accent-soft:rgba(245,200,66,.09);--accent-line:rgba(245,200,66,.22);--accent-glow:rgba(245,200,66,.45);
+  --green:#3effa0;--blue:#38bdf8;--blue-soft:rgba(56,189,248,.07);--blue-line:rgba(56,189,248,.25);
+  --red:#f87171;--red-soft:rgba(248,113,113,.07);--red-line:rgba(248,113,113,.25);
+  --orange:#f97316;--orange-soft:rgba(249,115,22,.07);--orange-line:rgba(249,115,22,.25);
+  --hr:.0625rem;
+  --font-d:"Bebas Neue",sans-serif;
+  --font-b:"Syne",sans-serif;
+  --font-m:"DM Mono",ui-monospace,monospace;
+}
+body{background:var(--void);color:var(--tx);font-family:var(--font-m);min-height:100vh;}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(55% 45% at 50% 25%,rgba(245,200,66,.04) 0%,transparent 65%),
+             radial-gradient(70% 55% at 85% 85%,rgba(56,189,248,.03) 0%,transparent 65%);}
+::selection{background:var(--accent);color:var(--void);}
+
+/* ── FIXED HEADER ── */
+#hdr{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;
+  background:rgba(6,8,15,.97);border-bottom:var(--hr) solid rgba(255,255,255,.06);
+  backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;padding:0 1.25rem;}
+.brand-lockup{display:flex;align-items:center;gap:.6rem;}
+.brand-mark{display:grid;grid-template-columns:repeat(3,8px);grid-template-rows:repeat(3,8px);gap:1.5px;
+  transform-style:preserve-3d;animation:bfloat 14s ease-in-out infinite;}
+@keyframes bfloat{0%{transform:rotateY(0) rotateX(2.5deg);}33%{transform:rotateY(6deg) rotateX(-1.5deg);}66%{transform:rotateY(-5deg) rotateX(3deg);}100%{transform:rotateY(0) rotateX(2.5deg);}}
+.bsc{background:rgba(221,230,245,.12);}
+.bsc[data-r="2"]{background:var(--accent);box-shadow:0 0 5px var(--accent-glow);animation:scidle 2.8s ease-in-out infinite;}
+@keyframes scidle{0%,100%{opacity:1;}50%{opacity:.72;}}
+.brand-text{display:flex;flex-direction:column;gap:.1rem;border-left:var(--hr) solid rgba(255,255,255,.1);padding-left:.6rem;}
+.brand-name{font-family:var(--font-b);font-weight:800;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;}
+.brand-sub{font-family:var(--font-m);font-size:.4rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);}
+.teacher-badge{font-family:var(--font-m);font-size:.48rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--red);border:var(--hr) solid rgba(248,113,113,.3);padding:.22rem .6rem;}
+
+/* ── LAYOUT ── */
+#body-wrap{display:grid;grid-template-columns:255px 1fr;min-height:100vh;padding-top:52px;position:relative;z-index:1;}
+
+/* ── SIDEBAR ── */
+#sidebar{position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;scrollbar-width:none;
+  border-right:var(--hr) solid rgba(255,255,255,.06);background:rgba(6,8,15,.65);
+  backdrop-filter:blur(8px);padding:1.25rem 0 3rem;display:flex;flex-direction:column;}
+#sidebar::-webkit-scrollbar{display:none;}
+.sb-label{font-family:var(--font-m);font-size:.44rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--tx3);padding:.65rem 1rem .35rem;}
+.phase-link{display:flex;align-items:flex-start;gap:.6rem;padding:.5rem 1rem;
+  font-family:var(--font-m);font-size:.57rem;letter-spacing:.08em;color:var(--tx3);
+  text-decoration:none;cursor:pointer;border:none;background:none;width:100%;text-align:left;
+  border-left:2px solid transparent;transition:all .18s;line-height:1.35;}
+.phase-link:hover{color:var(--tx);border-left-color:rgba(255,255,255,.12);}
+.phase-link.act{color:var(--accent);border-left-color:var(--accent);background:rgba(245,200,66,.04);}
+.phase-dot{width:4px;height:4px;border-radius:50%;background:currentColor;flex-shrink:0;margin-top:.28rem;opacity:.5;}
+.phase-link.act .phase-dot{opacity:1;}
+.phase-time{font-size:.48rem;color:var(--tx3);margin-left:auto;white-space:nowrap;padding-left:.5rem;line-height:1;}
+.phase-link.act .phase-time{color:var(--accent);}
+.sb-divider{height:var(--hr);background:rgba(255,255,255,.06);margin:.75rem 1rem;}
+.sb-foot{padding:.75rem 1rem 0;font-family:var(--font-m);font-size:.44rem;letter-spacing:.14em;color:var(--tx3);line-height:1.65;margin-top:auto;}
+
+/* ── MAIN ── */
+#main{overflow-y:auto;}
+.lesson-section{min-height:100vh;padding:3.5rem clamp(1.5rem,4vw,3.5rem);border-bottom:var(--hr) solid rgba(255,255,255,.04);display:flex;flex-direction:column;justify-content:center;max-width:860px;}
+.lesson-section:last-child{border-bottom:none;}
+
+/* Section header */
+.sec-hdr{display:flex;align-items:flex-start;gap:1.25rem;margin-bottom:2.25rem;}
+.phase-badge{font-family:var(--font-m);font-size:.46rem;letter-spacing:.28em;text-transform:uppercase;
+  padding:.28rem .65rem;border:var(--hr) solid var(--accent-line);color:var(--accent);
+  white-space:nowrap;flex-shrink:0;margin-top:.55rem;}
+.phase-badge.engage{border-color:rgba(245,200,66,.3);color:var(--accent);}
+.phase-badge.elicit{border-color:rgba(56,189,248,.3);color:var(--blue);}
+.phase-badge.explore{border-color:rgba(62,255,160,.3);color:var(--green);}
+.phase-badge.explain{border-color:rgba(192,132,252,.3);color:#c084fc;}
+.phase-badge.elaborate{border-color:rgba(249,115,22,.3);color:var(--orange);}
+.phase-badge.evaluate{border-color:rgba(248,113,113,.3);color:var(--red);}
+.phase-badge.extend{border-color:rgba(56,189,248,.3);color:var(--blue);}
+.phase-badge.notes{border-color:rgba(255,255,255,.12);color:var(--tx3);}
+.sec-title-col{flex:1;}
+.sec-time{font-family:var(--font-m);font-size:.5rem;letter-spacing:.22em;color:var(--tx3);text-transform:uppercase;margin-bottom:.35rem;}
+.sec-title{font-family:var(--font-d);font-size:clamp(2rem,4vw,3rem);letter-spacing:.04em;line-height:.9;color:var(--tx);}
+.sec-student-loc{font-family:var(--font-m);font-size:.58rem;color:var(--accent);margin-top:.55rem;letter-spacing:.08em;}
+
+/* Divider */
+.ph-div{height:var(--hr);background:linear-gradient(90deg,var(--accent-line),transparent);margin:1.75rem 0;}
+
+/* ── CONTENT BLOCKS ── */
+.block-lbl{font-family:var(--font-m);font-size:.46rem;letter-spacing:.28em;text-transform:uppercase;margin-bottom:.45rem;margin-top:1.5rem;}
+.block-lbl:first-child{margin-top:0;}
+.block-lbl.says{color:var(--accent);}
+.block-lbl.listen{color:var(--blue);}
+.block-lbl.does{color:var(--orange);}
+.block-lbl.note{color:var(--tx3);}
+
+/* Script block — teacher says */
+.script-block{background:rgba(245,200,66,.03);border-left:2px solid var(--accent-line);
+  padding:.9rem 1.1rem;margin-bottom:.5rem;}
+.script-block p{font-family:var(--font-m);font-size:.8rem;line-height:1.88;color:var(--tx);}
+.script-block p strong{color:var(--accent);font-weight:500;}
+.script-block p em{color:var(--blue);font-style:normal;}
+
+/* Listen cue — teacher listens */
+.listen-cue{background:var(--blue-soft);border-left:2px solid var(--blue-line);
+  padding:.7rem 1rem;margin-bottom:.5rem;
+  font-family:var(--font-m);font-size:.72rem;color:rgba(56,189,248,.88);line-height:1.72;font-style:italic;}
+.listen-cue strong{color:var(--blue);font-style:normal;}
+
+/* Action block — teacher does */
+.action-block{background:var(--orange-soft);border-left:2px solid var(--orange-line);
+  padding:.7rem 1rem;margin-bottom:.5rem;
+  font-family:var(--font-m);font-size:.72rem;color:rgba(249,115,22,.88);line-height:1.72;}
+.action-block strong{color:var(--orange);font-weight:500;}
+
+/* Info rows */
+.tc-row{display:flex;gap:1rem;padding:.5rem 0;border-top:var(--hr) solid rgba(255,255,255,.06);align-items:baseline;}
+.tc-row:first-child{border-top:none;}
+.tc-label{font-family:var(--font-m);font-size:.5rem;letter-spacing:.2em;color:var(--tx3);text-transform:uppercase;min-width:90px;flex-shrink:0;}
+.tc-val{font-family:var(--font-m);font-size:.74rem;color:var(--tx2);line-height:1.6;}
+.tc-val strong{color:var(--tx);font-weight:500;}
+.tc-val code{color:var(--accent);font-size:.68rem;}
+
+/* Phase map */
+.phase-map{display:flex;flex-direction:column;gap:.3rem;}
+.pm-row{display:flex;gap:1rem;align-items:baseline;}
+.pm-phase{font-family:var(--font-d);font-size:.9rem;color:var(--accent);min-width:110px;flex-shrink:0;letter-spacing:.04em;}
+.pm-detail{font-family:var(--font-m);font-size:.64rem;color:var(--tx2);line-height:1.55;}
+
+/* Objectives */
+.obj-list{display:flex;flex-direction:column;gap:.35rem;}
+.obj{font-family:var(--font-m);font-size:.72rem;color:var(--tx2);line-height:1.7;padding:.4rem .7rem;border-left:var(--hr) solid rgba(255,255,255,.07);}
+.obj strong{color:var(--tx);}
+.obj em{color:var(--accent);font-style:normal;}
+
+/* Answer key */
+.ak-grid{display:flex;flex-direction:column;gap:0;}
+.ak-row{display:grid;grid-template-columns:48px 28px 1fr;gap:.75rem;align-items:baseline;padding:.45rem .6rem;border-top:var(--hr) solid rgba(255,255,255,.06);}
+.ak-row:first-child{border-top:none;}
+.ak-q{font-family:var(--font-m);font-size:.56rem;color:var(--tx3);text-transform:uppercase;letter-spacing:.1em;}
+.ak-a{font-family:var(--font-d);font-size:1.1rem;color:var(--accent);line-height:1;}
+.ak-t{font-family:var(--font-m);font-size:.67rem;color:var(--tx2);line-height:1.5;}
+.ak-s{color:var(--tx3);font-size:.55rem;letter-spacing:.08em;} /* section label in answer key */
+
+/* Misconception block */
+.misconception{background:var(--red-soft);border-left:2px solid var(--red-line);
+  padding:.8rem 1rem;margin-bottom:.5rem;}
+.mc-title{font-family:var(--font-m);font-size:.46rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:.35rem;}
+.mc-wrong{font-family:var(--font-m);font-size:.72rem;color:rgba(248,113,113,.82);font-style:italic;margin-bottom:.3rem;line-height:1.6;}
+.mc-fix{font-family:var(--font-m);font-size:.72rem;color:var(--tx2);line-height:1.7;}
+.mc-fix strong{color:var(--tx);}
+
+/* Checklist */
+.checklist{display:flex;flex-direction:column;gap:.32rem;}
+.ck{display:flex;align-items:baseline;gap:.75rem;font-family:var(--font-m);font-size:.71rem;color:var(--tx2);line-height:1.55;}
+.ck::before{content:"□";color:var(--accent);flex-shrink:0;}
+.ck strong{color:var(--tx);}
+
+/* What good looks like */
+.rubric-row{display:flex;align-items:flex-start;gap:1rem;padding:.65rem 0;border-top:var(--hr) solid rgba(255,255,255,.06);}
+.rubric-row:first-child{border-top:none;}
+.rubric-pts{font-family:var(--font-d);font-size:1.5rem;color:var(--accent);min-width:2.5rem;line-height:1;}
+.rubric-desc{font-family:var(--font-m);font-size:.7rem;color:var(--tx2);line-height:1.7;}
+.rubric-desc strong{color:var(--tx);}
+
+@media(max-width:900px){
+  #body-wrap{grid-template-columns:1fr;}
+  #sidebar{position:relative;top:0;height:auto;border-right:none;border-bottom:var(--hr) solid rgba(255,255,255,.06);}
+  .lesson-section{min-height:auto;padding:2.5rem 1.25rem;}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="brand-lockup">
+    <div class="brand-mark">
+      <div class="bsc" data-r="1"></div><div class="bsc" data-r="1"></div><div class="bsc" data-r="1"></div>
+      <div class="bsc" data-r="2"></div><div class="bsc" data-r="2"></div><div class="bsc" data-r="2"></div>
+      <div class="bsc" data-r="3"></div><div class="bsc" data-r="3"></div><div class="bsc" data-r="3"></div>
+    </div>
+    <div class="brand-text">
+      <div class="brand-name">STRATOSYN</div>
+      <div class="brand-sub">W01·U05·L03 · Teacher Companion</div>
+    </div>
+  </div>
+  <div class="teacher-badge">Teacher Only · Do Not Share</div>
+</header>
+
+<div id="body-wrap">
+<aside id="sidebar">
+  <div class="sb-label">7EEL Navigation</div>
+  <nav>
+    <button class="phase-link act" onclick="nav('sec0')"><div class="phase-dot"></div>OVERVIEW<span class="phase-time">Pre</span></button>
+    <button class="phase-link" onclick="nav('sec1')"><div class="phase-dot"></div>ENGAGE<span class="phase-time">0–5m</span></button>
+    <button class="phase-link" onclick="nav('sec2')"><div class="phase-dot"></div>ELICIT<span class="phase-time">5–13m</span></button>
+    <button class="phase-link" onclick="nav('sec3')"><div class="phase-dot"></div>EXPLORE I — Rearmament<span class="phase-time">13–28m</span></button>
+    <button class="phase-link" onclick="nav('sec4')"><div class="phase-dot"></div>EXPLORE II — Appeasement<span class="phase-time">28–43m</span></button>
+    <button class="phase-link" onclick="nav('sec5')"><div class="phase-dot"></div>EXPLAIN — War Begins<span class="phase-time">43–58m</span></button>
+    <button class="phase-link" onclick="nav('sec6')"><div class="phase-dot"></div>ELABORATE — Allied Response<span class="phase-time">58–68m</span></button>
+    <button class="phase-link" onclick="nav('sec7')"><div class="phase-dot"></div>EVALUATE — Synthesis<span class="phase-time">68–80m</span></button>
+    <button class="phase-link" onclick="nav('sec8')"><div class="phase-dot"></div>EXTEND — Bridge to L04<span class="phase-time">80–85m</span></button>
+    <div class="sb-divider"></div>
+    <button class="phase-link" onclick="nav('sec9')"><div class="phase-dot"></div>ANSWER KEY &amp; NOTES<span class="phase-time">Ref</span></button>
+  </nav>
+  <div class="sb-foot">W01 · U05 · L03<br>World History · ALA Room 501<br>Sharp · 2026</div>
+</aside>
+
+<main id="main">
+
+<!-- SEC0: OVERVIEW -->
+<div class="lesson-section" id="sec0">
+  <div class="sec-hdr">
+    <div class="phase-badge">Overview</div>
+    <div class="sec-title-col">
+      <div class="sec-time">Pre-Lesson</div>
+      <div class="sec-title">LESSON AT A GLANCE</div>
+      <div class="sec-student-loc">▸ Student: Worksheet not yet open</div>
+    </div>
+  </div>
+  <div class="tc-row"><div class="tc-label">Lesson</div><div class="tc-val">W01 · U05 · L03 — WWII: Hitler's Aggression and the Allied Response</div></div>
+  <div class="tc-row"><div class="tc-label">Course</div><div class="tc-val">9th Grade World History · Sharp · ALA Room 501</div></div>
+  <div class="tc-row"><div class="tc-label">Duration</div><div class="tc-val">75–85 minutes · One-on-one session</div></div>
+  <div class="tc-row"><div class="tc-label">Prior lesson</div><div class="tc-val">W01·U05·L02 — The Interwar Period: How a Democracy Collapses</div></div>
+  <div class="tc-row"><div class="tc-label">Next lesson</div><div class="tc-val">W01·U05·L04 — The Pacific Theater and U.S. Entry into the War</div></div>
+  <div class="tc-row"><div class="tc-label">Essential Q</div><div class="tc-val"><strong>Was appeasement a reasonable response — or a failure?</strong></div></div>
+  <div class="ph-div"></div>
+  <div class="block-lbl note">Learning Objectives</div>
+  <div class="obj-list">
+    <div class="obj">Student can explain what appeasement was and why Britain and France pursued it.</div>
+    <div class="obj">Student can trace Hitler's expansionary steps from Rhineland to Poland (1935–1939).</div>
+    <div class="obj">Student can explain why the Munich Agreement failed and what it taught Hitler.</div>
+    <div class="obj">Student can define Blitzkrieg and explain how France fell in six weeks.</div>
+    <div class="obj">Student can describe Churchill's role and the significance of Lend-Lease.</div>
+    <div class="obj">Student can write a structured argument answering: <em>Was appeasement a reasonable response or a failure?</em></div>
+  </div>
+  <div class="ph-div"></div>
+  <div class="block-lbl note">7EEL Phase Map</div>
+  <div class="phase-map">
+    <div class="pm-row"><div class="pm-phase">ENGAGE</div><div class="pm-detail">Bridge from L02. Hook: "the world watched — and did nothing." ~5 min</div></div>
+    <div class="pm-row"><div class="pm-phase">ELICIT</div><div class="pm-detail">Surface thinking — if you saw Hitler expanding, what would you do? ~8 min</div></div>
+    <div class="pm-row"><div class="pm-phase">EXPLORE I</div><div class="pm-detail">S1: Rearmament & Expansion · 3 terms · Q1–Q3 · GQ1 · ~15 min · Student: 0→25%</div></div>
+    <div class="pm-row"><div class="pm-phase">EXPLORE II</div><div class="pm-detail">S2: Appeasement · 3 terms · Q4–Q6 · GQ2 · ~15 min · Student: 25→50%</div></div>
+    <div class="pm-row"><div class="pm-phase">EXPLAIN</div><div class="pm-detail">S3: War Begins · 2 terms · Q7–Q9 · GQ3 · ~15 min · Student: 50→75%</div></div>
+    <div class="pm-row"><div class="pm-phase">ELABORATE</div><div class="pm-detail">S4: Allied Response · 2 terms · Q10–Q11 · GQ4 · ~10 min · Student: 75→95%</div></div>
+    <div class="pm-row"><div class="pm-phase">EVALUATE</div><div class="pm-detail">Synthesis argument · review answers · ~12 min · Student: 95→100%</div></div>
+    <div class="pm-row"><div class="pm-phase">EXTEND</div><div class="pm-detail">Bridge to L04 · submission · ~5 min · Student: 100%</div></div>
+  </div>
+</div>
+
+<!-- SEC1: ENGAGE -->
+<div class="lesson-section" id="sec1">
+  <div class="sec-hdr">
+    <div class="phase-badge engage">Engage</div>
+    <div class="sec-title-col">
+      <div class="sec-time">0 – 5 min</div>
+      <div class="sec-title">ENGAGE</div>
+      <div class="sec-student-loc">▸ Student: Not on worksheet yet — listening</div>
+    </div>
+  </div>
+  <div class="block-lbl says">Teacher Says</div>
+  <div class="script-block"><p>Last session we ended on something uncomfortable: Hitler didn't seize power — he was handed it. Legal elections, legal appointments, legal mechanisms. The Enabling Act passed because enough people voted for it. That was the mechanism inside Germany.</p></div>
+  <div class="script-block"><p>Today's question is about what was happening outside Germany while all of this unfolded. Because the answer is: other countries were watching. And in many cases, they weren't just watching — they were actively <strong>negotiating</strong> with Hitler, giving him things, and calling it peace. And then being genuinely shocked when it didn't work.</p></div>
+  <div class="script-block"><p>Our essential question today is: <strong>Was appeasement a reasonable response — or a failure?</strong> I want you to hold off on answering that until the end — because the honest answer depends on what you know. And I want you to actually know enough to have a real opinion about it by the time we're done.</p></div>
+  <div class="block-lbl does">Teacher Does</div>
+  <div class="action-block">Open the student worksheet to the hook section. Let her read the bridge paragraph and the essential question silently. Give her 60 seconds without talking — let the question land before moving on.</div>
+</div>
+
+<!-- SEC2: ELICIT -->
+<div class="lesson-section" id="sec2">
+  <div class="sec-hdr">
+    <div class="phase-badge elicit">Elicit</div>
+    <div class="sec-title-col">
+      <div class="sec-time">5 – 13 min</div>
+      <div class="sec-title">ELICIT</div>
+      <div class="sec-student-loc">▸ Student: Hook section — not yet in S1</div>
+    </div>
+  </div>
+  <div class="block-lbl says">Teacher Says</div>
+  <div class="script-block"><p>Before we open anything, I have a question for you — and I don't want a history answer. I want you to actually think about this from the outside.</p></div>
+  <div class="script-block"><p>It's 1936. You're a British politician. You just lived through World War I — you watched an entire generation get destroyed in trenches over four years, 17 million people dead. That war ended 18 years ago. Now there's a German leader who's rebuilding his military, marching troops into the demilitarized zone, and giving speeches about German greatness. He hasn't invaded anyone yet. What do you do?</p></div>
+  <div class="listen-cue">▸ Wait. This is a real question — let her think. Common answers: "try to talk to him," "warn him," "build up your own military," "do nothing and hope he stops." All of these are valid and worth engaging with. The key insight she needs to reach on her own: there's a real cost-benefit calculation going on. Starting another war that kills millions is also a bad outcome. That's exactly why appeasement seemed reasonable.</div>
+  <div class="script-block"><p>Here's what makes today's lesson genuinely difficult: the people who chose appeasement weren't stupid or cowardly. <strong>They had just watched a generation die in World War I.</strong> They were trying to avoid repeating that. The question is whether their solution made things better or worse — and by how much.</p></div>
+  <div class="block-lbl does">Teacher Does</div>
+  <div class="action-block">Direct her to scroll to Section 1. Tell her: "Read the intro paragraph and the stat row first, then tap all three term cards before you answer anything."</div>
+</div>
+
+<!-- SEC3: EXPLORE I -->
+<div class="lesson-section" id="sec3">
+  <div class="sec-hdr">
+    <div class="phase-badge explore">Explore I</div>
+    <div class="sec-title-col">
+      <div class="sec-time">13 – 28 min</div>
+      <div class="sec-title">EXPLORE — REARMAMENT &amp; EXPANSION</div>
+      <div class="sec-student-loc">▸ Student: S1 — Terms, Q1–Q3, Guiding Question</div>
+    </div>
+  </div>
+  <div class="block-lbl says">Teacher Says — While She Reads</div>
+  <div class="script-block"><p>Here's what I want you to notice as you read this section: there's a pattern. Hitler does something that violates Versailles. Britain and France protest. Then nothing happens. Then he does something bigger. Same pattern. Every single time.</p></div>
+  <div class="script-block"><p>Look at that stat row — 1935, 1936, 1938, 1938. Four moves in three years. And the thing to understand is that by the time Britain and France started taking him seriously — after the Anschluss — he had already rebuilt a military that was genuinely competitive. The window to stop him cheaply had already closed.</p></div>
+  <div class="listen-cue">▸ Let her tap through the three term cards and read on her own. Don't rush — those definitions are dense. After she's read all three, pause before she hits Q1. Ask: "Before you answer, what do you think the most important fact on this page is?" Good answers: the Rhineland gamble (Hitler himself said if France had resisted in 1936 it would have been a disaster for Germany), or the Anschluss pattern of no consequences.</div>
+  <div class="block-lbl says">Teacher Says — Q1–Q3 in Progress</div>
+  <div class="script-block"><p>Q1 is about 1936, not 1938. The Anschluss is 1938 — don't let her jump ahead. If she's stuck, ask: "What was happening in 1936 specifically? Look at the stat row."</p></div>
+  <div class="script-block"><p>Q3 is a vocabulary test. The Sudetenland is in Czechoslovakia — not to be confused with Austria. If she guesses Austria, that tells you she's blending the two events. Worth correcting specifically.</p></div>
+  <div class="listen-cue">▸ MC answers: Q1 = B (Rhineland). Q2 = C (political union with Austria). Q3 = D (Czechoslovakia). Don't give answers — let her work through it. If she's moving too fast, slow her down: "Tell me why the other options are wrong, not just why your answer is right."</div>
+  <div class="block-lbl says">Teacher Says — GQ1 Bridge</div>
+  <div class="script-block"><p>For the guiding question — I want you to actually put yourself in 1936. Not knowing what you know now. Britain just finished WWI eighteen years ago. France lost 1.4 million men. These politicians were elected by populations who desperately didn't want another war. That context matters for understanding why they didn't act.</p></div>
+  <div class="listen-cue">▸ Give her 4 minutes to write GQ1. Good responses will mention: WWI trauma, fear of another large-scale conflict, belief that Hitler's demands were limited, underestimation of his goals. A weak response just says "they were scared." Push for more specificity.</div>
+  <div class="block-lbl does">Teacher Does</div>
+  <div class="action-block">After GQ1 is complete, direct her to Section 2. Tell her: "This section is where the main story of this lesson happens — read carefully before answering."</div>
+</div>
+
+<!-- SEC4: EXPLORE II -->
+<div class="lesson-section" id="sec4">
+  <div class="sec-hdr">
+    <div class="phase-badge explore">Explore II</div>
+    <div class="sec-title-col">
+      <div class="sec-time">28 – 43 min</div>
+      <div class="sec-title">EXPLORE — APPEASEMENT</div>
+      <div class="sec-student-loc">▸ Student: S2 — Terms, Q4–Q6, Guiding Question</div>
+    </div>
+  </div>
+  <div class="block-lbl says">Teacher Says — While She Reads</div>
+  <div class="script-block"><p>The Munich Agreement is the hinge point of this whole lesson. It's the moment where everything becomes irreversible. And the thing I want you to notice — that's in the term card — is that Czechoslovakia wasn't in the room. The country whose territory was being given away had no say.</p></div>
+  <div class="script-block"><p>Chamberlain wasn't evil. He wasn't stupid. He was a man who had watched WWI destroy a generation and genuinely believed he had found a way to stop history from repeating. "Peace in our time" wasn't cynicism — he believed it. That's what makes it tragic rather than just wrong.</p></div>
+  <div class="listen-cue">▸ Let her read the terms and stat row. The stat row sequence is important: Munich in September 1938 → Hitler breaks his promise in March 1939 → Poland in September 1939. That six-month gap between the promise and the betrayal is crucial — and students often underestimate how quickly it moved.</div>
+  <div class="block-lbl says">Teacher Says — Q4–Q6 in Progress</div>
+  <div class="script-block"><p>Q4 is comprehensive — all four options are plausible-sounding. Make sure she reads all four before picking. The key word in the correct answer is "in exchange for no further expansion" — the quid pro quo is what defines Munich.</p></div>
+  <div class="script-block"><p>Q6 is definitional. Appeasement is concessions to avoid conflict — not sanctions, not alliances. If she picks A or B, she's describing a different policy. Worth discussing: what would A or B have looked like in practice?</p></div>
+  <div class="listen-cue">▸ MC answers: Q4 = B. Q5 = C (Chamberlain, not Churchill — this is a common confusion). Q6 = C. If she picks Churchill for Q5, that's a misconception worth correcting directly: Churchill opposed appeasement loudly — that's why he wasn't in the government at the time.</div>
+  <div class="block-lbl says">Teacher Says — GQ2 Bridge</div>
+  <div class="script-block"><p>For the guiding question — I'm going to push you here. I want you to actually argue one side, not just describe both sides. Pick a position. Was it reasonable or was it a failure? And use evidence. "He broke his promise" is evidence. "WWI trauma explains it" is evidence. But just saying "it depends" without taking a stand isn't a response — it's a dodge.</p></div>
+  <div class="listen-cue">▸ Give her 4–5 minutes. GQ2 is the most important written response in the lesson because it feeds directly into the synthesis. If she's arguing it was reasonable, push back: "But he broke the promise in six months — does that change your answer?" If she's saying it was a failure, ask: "Given what Chamberlain knew in 1938, not what we know now, what would you have done differently?"</div>
+  <div class="block-lbl does">Teacher Does</div>
+  <div class="action-block">Direct her to Section 3. Tell her: "This is the fastest-moving section — events happen very fast in 1939 and 1940. Pay close attention to the timeline."</div>
+</div>
+
+<!-- SEC5: EXPLAIN -->
+<div class="lesson-section" id="sec5">
+  <div class="sec-hdr">
+    <div class="phase-badge explain">Explain</div>
+    <div class="sec-title-col">
+      <div class="sec-time">43 – 58 min</div>
+      <div class="sec-title">EXPLAIN — WAR BEGINS</div>
+      <div class="sec-student-loc">▸ Student: S3 — Terms, Q7–Q9, Guiding Question</div>
+    </div>
+  </div>
+  <div class="block-lbl says">Teacher Says — Direct Instruction</div>
+  <div class="script-block"><p>Blitzkrieg is the answer to a question that military planners had been asking since WWI: how do you avoid another four years in trenches? The answer Germany found was speed. Don't let the enemy form a defensive line — move so fast they can't. Tanks, planes, and infantry working together, coordinated by radio. That was genuinely new in 1940.</p></div>
+  <div class="script-block"><p>France had actually prepared for war. They had the Maginot Line — a massive fortified defensive wall along the German border. The problem: <strong>Germany went around it, through Belgium.</strong> France's military was designed for a WWI-style static conflict. The Germans didn't fight that war. Six weeks. France surrendered June 22, 1940.</p></div>
+  <div class="script-block"><p>Dunkirk is where the lesson gets genuinely dramatic. 400,000 men trapped on a beach. Hitler — for reasons historians still debate — ordered his Panzers to halt for three days. That pause is what made the evacuation possible. 338,000 got out. If Hitler had pressed the attack, the British Army would have been destroyed. The war might have ended differently.</p></div>
+  <div class="listen-cue">▸ Let her tap through Blitzkrieg and Dunkirk, then work Q7, Q8, Q9 independently. Q7 = C (Poland, September 1). Q8 = C (speed/combined arms). Q9 = B (338,000 evacuated). If she's confused on Q8, ask: "What was the French army designed to fight against? What did Germany actually use?"</div>
+  <div class="block-lbl says">Teacher Says — GQ3 Bridge</div>
+  <div class="script-block"><p>Before you write — I want you to actually think through what "realistic options" means. Britain's options after Dunkirk were: negotiate a peace deal with Hitler, fight on alone, or wait for help. Each of those has real costs. There's no clean answer. What are the costs of each one?</p></div>
+  <div class="listen-cue">▸ Give her 3–4 minutes for GQ3. Good responses name at least two options and explain the tradeoff. A weak response just says "fight back" without engaging with the actual difficulty of the position. If she says "wait for America," push: "America was officially neutral in 1940. What if they stay neutral?"</div>
+  <div class="block-lbl does">Teacher Does</div>
+  <div class="action-block">Direct her to Section 4. Tell her: "Two terms, two questions — this section is shorter. But the ideas are important. Read carefully."</div>
+</div>
+
+<!-- SEC6: ELABORATE -->
+<div class="lesson-section" id="sec6">
+  <div class="sec-hdr">
+    <div class="phase-badge elaborate">Elaborate</div>
+    <div class="sec-title-col">
+      <div class="sec-time">58 – 68 min</div>
+      <div class="sec-title">ELABORATE — ALLIED RESPONSE</div>
+      <div class="sec-student-loc">▸ Student: S4 — Terms, Q10–Q11, Guiding Question</div>
+    </div>
+  </div>
+  <div class="block-lbl says">Teacher Says — While She Reads</div>
+  <div class="script-block"><p>Churchill's first day as Prime Minister — May 10, 1940 — Germany invades France. The timing is not a coincidence. The political crisis in Britain that brought him to power was triggered by the failure in Norway, which was itself a consequence of the war going badly. <strong>He became Prime Minister of a country that was already losing a war.</strong></p></div>
+  <div class="script-block"><p>The Lend-Lease Act is an example of creative problem-solving under political constraint. Roosevelt wanted to help Britain but the U.S. Congress was isolationist — they didn't want to go to war. Lend-Lease was a workaround: technically not a gift, technically not a war expenditure. A loan. It was legally fiction but it worked. Britain received $50 billion worth of supplies. That is roughly $1 trillion in today's dollars.</p></div>
+  <div class="listen-cue">▸ Q10 = D (Churchill). Q11 = B (supply without entering the war). Q10 is straightforward. Q11 — if she picks C or D, she's confusing Lend-Lease with something else. The key is "without the U.S. entering the war" — that's what made it significant. America was supplying one side while officially neutral.</div>
+  <div class="block-lbl says">Teacher Says — GQ4 Bridge</div>
+  <div class="script-block"><p>For the last guiding question — I want a real argument. Not a description. "Churchill was brave" is a description. "Churchill's refusal to negotiate was necessary because any peace deal would have legitimized Nazi control of Europe, making future resistance impossible" — that's an argument. What's yours?</p></div>
+  <div class="listen-cue">▸ Give her 3–4 minutes for GQ4. Strong responses will take one position clearly (courage / recklessness / necessity) and support it with specific reasoning tied to Churchill's situation. Note: "necessity" is actually the most defensible historical argument — Churchill understood that negotiating with Hitler would have destroyed Britain's credibility with the U.S. and made Lend-Lease impossible.</div>
+  <div class="block-lbl does">Teacher Does</div>
+  <div class="action-block">Direct her to the Synthesis section. Tell her: "This is your final response. It's the one I'll actually grade. I want to see your argument — not just a summary of what we covered."</div>
+</div>
+
+<!-- SEC7: EVALUATE -->
+<div class="lesson-section" id="sec7">
+  <div class="sec-hdr">
+    <div class="phase-badge evaluate">Evaluate</div>
+    <div class="sec-title-col">
+      <div class="sec-time">68 – 80 min</div>
+      <div class="sec-title">EVALUATE — SYNTHESIS</div>
+      <div class="sec-student-loc">▸ Student: S5 — Writing final response</div>
+    </div>
+  </div>
+  <div class="block-lbl says">Teacher Says — Before She Writes</div>
+  <div class="script-block"><p>Okay, essential question: was appeasement a reasonable response or a failure? Before you write, I want you to make a decision. Not hedge. Pick a side. And then tell me: what are your two strongest pieces of evidence, and what's the reasoning that connects them to your claim?</p></div>
+  <div class="listen-cue">▸ Let her think out loud for a minute before she writes if she wants to. Don't hover. Check in once after about 90 seconds: "You clear on your claim?" If she's still hedging ("it depends"), push: "Okay, but if you had to pick one — which is closer to true?"</div>
+  <div class="block-lbl says">Teacher Says — After She Finishes</div>
+  <div class="script-block"><p>Let me ask you to do one thing before you submit: read your synthesis back to yourself. Ask yourself — if I didn't know anything about this lesson, would this response tell me what happened, why it matters, and what the answer to the question is? If yes, you're done. If no, what's missing?</p></div>
+  <div class="block-lbl says">Teacher Says — Review MC Together</div>
+  <div class="script-block"><p>Go back through the MC questions together. For any she got wrong, don't just give the answer — ask her to explain why the correct answer is right. This takes about 4 minutes max and is worth it. The misconceptions section below covers the common ones.</p></div>
+  <div class="block-lbl does">Teacher Does</div>
+  <div class="action-block">Once synthesis is written, have her read it aloud. Then have her unlock and copy. Watch for the copy confirmation — "Copied" toast should appear. Have her paste into Canvas Text Entry before closing anything.</div>
+</div>
+
+<!-- SEC8: EXTEND -->
+<div class="lesson-section" id="sec8">
+  <div class="sec-hdr">
+    <div class="phase-badge extend">Extend</div>
+    <div class="sec-title-col">
+      <div class="sec-time">80 – 85 min</div>
+      <div class="sec-title">EXTEND — BRIDGE TO L04</div>
+      <div class="sec-student-loc">▸ Student: 100% — Submitting</div>
+    </div>
+  </div>
+  <div class="block-lbl says">Teacher Says — After Submission</div>
+  <div class="script-block"><p>Okay. You now understand why WWII started in Europe. But here's the thing — WWII in Europe is only half the story. While Hitler was expanding west, something very different was happening in the Pacific. Japan had been building an empire in Asia for a decade, and in 1941, they made a decision that changed everything for the United States.</p></div>
+  <div class="script-block"><p>Here's the question that's going to open L04: <em>Why would Japan attack the United States — knowing the U.S. was far larger and far more powerful?</em> Think about that. There's actually a logical answer. It's not obvious. But we'll get there.</p></div>
+  <div class="listen-cue">▸ Let her sit with that question for a moment. Don't answer it — just let it land. It's designed to create genuine curiosity going into L04. Good responses from her might include: "they thought the U.S. was distracted," "they wanted to knock them out before they could respond," "they thought Germany would win in Europe." All of these are historically relevant.</div>
+  <div class="block-lbl does">Teacher Does</div>
+  <div class="action-block"><strong>Before closing:</strong> confirm submission was copied and pasted into Canvas. Note any MC questions she answered incorrectly — these should open L04. Verbally check: can she answer "How does appeasement contribute to war?" without the worksheet?</div>
+</div>
+
+<!-- SEC9: TEACHER NOTES -->
+<div class="lesson-section" id="sec9">
+  <div class="sec-hdr">
+    <div class="phase-badge notes">Reference</div>
+    <div class="sec-title-col">
+      <div class="sec-time">Reference Only</div>
+      <div class="sec-title">ANSWER KEY &amp; NOTES</div>
+    </div>
+  </div>
+
+  <div class="block-lbl note">MC Answer Key</div>
+  <div class="ak-grid">
+    <div class="ak-row"><div class="ak-q ak-s">S1</div><div class="ak-a"></div><div class="ak-t"></div></div>
+    <div class="ak-row"><div class="ak-q">Q1</div><div class="ak-a">B</div><div class="ak-t">Remilitarized the Rhineland (1936)</div></div>
+    <div class="ak-row"><div class="ak-q">Q2</div><div class="ak-a">C</div><div class="ak-t">The political union of Germany and Austria in 1938</div></div>
+    <div class="ak-row"><div class="ak-q">Q3</div><div class="ak-a">D</div><div class="ak-t">Czechoslovakia</div></div>
+    <div class="ak-row"><div class="ak-q ak-s">S2</div><div class="ak-a"></div><div class="ak-t"></div></div>
+    <div class="ak-row"><div class="ak-q">Q4</div><div class="ak-a">B</div><div class="ak-t">Peace deal — Sudetenland for a promise of no further expansion</div></div>
+    <div class="ak-row"><div class="ak-q">Q5</div><div class="ak-a">C</div><div class="ak-t">Neville Chamberlain (not Churchill — Churchill opposed appeasement)</div></div>
+    <div class="ak-row"><div class="ak-q">Q6</div><div class="ak-a">C</div><div class="ak-t">Making concessions to an aggressive power to avoid conflict</div></div>
+    <div class="ak-row"><div class="ak-q ak-s">S3</div><div class="ak-a"></div><div class="ak-t"></div></div>
+    <div class="ak-row"><div class="ak-q">Q7</div><div class="ak-a">C</div><div class="ak-t">Germany's invasion of Poland, September 1, 1939</div></div>
+    <div class="ak-row"><div class="ak-q">Q8</div><div class="ak-a">C</div><div class="ak-t">Combined tanks, aircraft, infantry — speed before enemy could regroup</div></div>
+    <div class="ak-row"><div class="ak-q">Q9</div><div class="ak-a">B</div><div class="ak-t">338,000 Allied troops evacuated from France</div></div>
+    <div class="ak-row"><div class="ak-q ak-s">S4</div><div class="ak-a"></div><div class="ak-t"></div></div>
+    <div class="ak-row"><div class="ak-q">Q10</div><div class="ak-a">D</div><div class="ak-t">Winston Churchill — replaced Chamberlain May 10, 1940</div></div>
+    <div class="ak-row"><div class="ak-q">Q11</div><div class="ak-a">B</div><div class="ak-t">Supply Britain and Allies with equipment without the U.S. entering the war</div></div>
+  </div>
+
+  <div class="ph-div"></div>
+  <div class="block-lbl note">Common Misconceptions to Address</div>
+  <div class="misconception">
+    <div class="mc-title">Misconception 1</div>
+    <div class="mc-wrong">"Churchill was Prime Minister during appeasement."</div>
+    <div class="mc-fix">Churchill <strong>opposed appeasement vocally and was largely excluded from government</strong> because of it. He became PM only in May 1940, after Chamberlain's policy had visibly collapsed. He's the anti-appeasement figure — not the appeaser.</div>
+  </div>
+  <div class="misconception">
+    <div class="mc-title">Misconception 2</div>
+    <div class="mc-wrong">"Appeasement was obviously stupid — any reasonable person would have seen through it."</div>
+    <div class="mc-fix">Appeasement was pursued by experienced politicians who had just watched WWI kill 17 million people. The historical debate is genuine. <strong>At the time, the costs of another war looked higher than the costs of giving Hitler the Sudetenland</strong> — they just underestimated what he would do next.</div>
+  </div>
+  <div class="misconception">
+    <div class="mc-title">Misconception 3</div>
+    <div class="mc-wrong">"France surrendered because the French were weak."</div>
+    <div class="mc-fix">France had one of Europe's largest armies. It was defeated by a <strong>new kind of warfare</strong> — Blitzkrieg — that its military doctrine wasn't designed to counter. The Maginot Line was built to fight a WWI-style war. Germany didn't fight that war.</div>
+  </div>
+  <div class="misconception">
+    <div class="mc-title">Misconception 4</div>
+    <div class="mc-wrong">"Dunkirk was a victory."</div>
+    <div class="mc-fix">Churchill explicitly called it a "colossal military disaster" in the same speech where he praised the evacuation. <strong>338,000 men were saved, but France was lost and almost all equipment was abandoned.</strong> It was a disaster with a miraculous human rescue inside it — both things are true.</div>
+  </div>
+
+  <div class="ph-div"></div>
+  <div class="block-lbl note">Synthesis Rubric — What Good Looks Like</div>
+  <div class="rubric-row"><div class="rubric-pts">3</div><div class="rubric-desc"><strong>Full credit.</strong> Clear claim taking a position on the EQ. Two or more specific pieces of evidence (Munich Agreement, Rhineland gamble, timeline from Munich to invasion, Churchill's response, Lend-Lease). Reasoning explicitly connects evidence to claim — not just "and therefore it was bad" but why the evidence supports the position. 25+ words, argument structure visible.</div></div>
+  <div class="rubric-row"><div class="rubric-pts">2</div><div class="rubric-desc"><strong>Partial credit.</strong> Claim is vague or hedged. Evidence present but only one piece, or evidence is restated as the claim. Reasoning minimal but present. Student attempted structure.</div></div>
+  <div class="rubric-row"><div class="rubric-pts">1</div><div class="rubric-desc"><strong>Minimal credit.</strong> Narrative retelling of events without an argument. Facts listed but no claim and no reasoning. Or claim present but no evidence beyond vague reference to "things that happened."</div></div>
+
+  <div class="ph-div"></div>
+  <div class="block-lbl note">Session Close Checklist</div>
+  <div class="checklist">
+    <div class="ck">Student submission copied and pasted into Canvas Text Entry before session ends</div>
+    <div class="ck">Synthesis response shows claim + evidence + reasoning (not just narrative)</div>
+    <div class="ck">Note any wrong MC answers for targeted L04 review — especially Q5 (Churchill vs Chamberlain)</div>
+    <div class="ck">Student can verbally answer "What was appeasement and why did it fail?" without the worksheet</div>
+    <div class="ck">L04 bridge question planted: "Why would Japan attack the U.S., knowing the U.S. was far more powerful?"</div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script>
+function nav(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
+const secEls=document.querySelectorAll('.lesson-section');
+const links=document.querySelectorAll('.phase-link');
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.25){const idx=[...secEls].indexOf(e.target);if(idx>=0)links.forEach((l,i)=>l.classList.toggle('act',i===idx));}});},{threshold:.25});
+secEls.forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
