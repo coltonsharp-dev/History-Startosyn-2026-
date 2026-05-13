@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Unit 5 · Year-End Review · World History</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0c0b09;
+    --bg2: #131109;
+    --bg3: #1a1710;
+    --bg4: #201d14;
+    --border: #2e2a1e;
+    --border2: #3e3828;
+    --gold: #c9a84c;
+    --gold2: #e8c870;
+    --blue: #7cb5c8;
+    --green: #6ab87a;
+    --red: #c85858;
+    --text: #e8e0cc;
+    --text2: #b8b098;
+    --text3: #787060;
+    --text4: #504840;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0;
+  }
+
+  .site-header {
+    position: relative;
+    background: linear-gradient(180deg, #18150d 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border2);
+    padding: 36px 24px 28px;
+    text-align: center;
+    z-index: 10;
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 60%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: var(--text3);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .site-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 5vw, 44px);
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .site-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 3px;
+    margin-bottom: 28px;
+  }
+
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 9px 22px;
+    border-radius: 2px;
+    border: 1px solid var(--border2);
+    background: transparent;
+    color: var(--text3);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--text2); border-color: var(--border2); }
+  .tab-btn.active {
+    background: var(--gold);
+    color: var(--bg);
+    border-color: var(--gold);
+    font-weight: 500;
+  }
+
+  .main { max-width: 880px; margin: 0 auto; padding: 36px 20px 80px; position: relative; z-index: 1; }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeUp 0.3s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-hd { margin-bottom: 28px; }
+  .section-hd h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .section-hd p { font-size: 13px; color: var(--text3); line-height: 1.5; }
+  .section-rule { height: 1px; background: var(--border); margin-top: 16px; }
+
+  .lesson-divider {
+    display: flex; align-items: center; gap: 14px;
+    margin: 32px 0 18px;
+  }
+  .lesson-divider .ld-line { flex: 1; height: 1px; }
+  .lesson-divider .ld-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 4px;
+    white-space: nowrap;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 20px 16px;
+    cursor: pointer;
+    min-height: 110px;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+  }
+  .card:hover { border-color: var(--border2); }
+  .card.flipped { background: var(--bg3); }
+  .card-front, .card-back { transition: opacity 0.15s; }
+  .card.flipped .card-front { display: none; }
+  .card:not(.flipped) .card-back { display: none; }
+  .card-term {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; color: #f0e4b8;
+    margin-bottom: 8px; line-height: 1.3;
+  }
+  .card-tap {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--text4); letter-spacing: 2px;
+  }
+  .card-flip-icon {
+    position: absolute; bottom: 10px; right: 12px;
+    font-size: 14px; color: var(--border2);
+  }
+  .card-back-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+  .card-def { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .card-close {
+    position: absolute; top: 8px; right: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--text4);
+  }
+
+  .mc-section-label {
+    border-left: 3px solid var(--gold);
+    padding-left: 14px;
+    margin-bottom: 22px;
+  }
+  .mc-section-label .msl-lesson {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--gold); letter-spacing: 3px; margin-bottom: 3px;
+  }
+  .mc-section-label .msl-title { font-size: 14px; color: var(--text2); }
+
+  .mc-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 22px 20px;
+    margin-bottom: 14px;
+  }
+  .mc-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--text4); letter-spacing: 2px; margin-bottom: 10px;
+  }
+  .mc-q { font-size: 15px; color: var(--text); line-height: 1.65; margin-bottom: 16px; }
+  .mc-opts { display: flex; flex-direction: column; gap: 8px; }
+  .mc-opt {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    color: var(--text2);
+    cursor: pointer;
+    line-height: 1.5;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+    text-align: left;
+    width: 100%;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 300;
+  }
+  .mc-opt:hover:not(:disabled) { border-color: var(--border2); }
+  .mc-opt:disabled { cursor: default; }
+  .mc-opt.correct { background: #0e1f0e; border-color: #3a7a3a; color: #90d890; }
+  .mc-opt.wrong   { background: #1f0e0e; border-color: #7a3a3a; color: #d89090; }
+  .mc-opt-letter {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; color: var(--text4); margin-right: 10px;
+  }
+  .mc-feedback { margin-top: 12px; }
+  .mc-verdict {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px; letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .mc-verdict.v-correct { color: #6ab87a; }
+  .mc-verdict.v-wrong   { color: #c86868; }
+  .reveal-btn {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--text3);
+    padding: 6px 16px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 2px;
+    transition: all 0.2s;
+  }
+  .reveal-btn:hover { color: var(--text2); border-color: var(--gold); }
+  .mc-explain {
+    background: var(--bg4);
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.65;
+    display: none;
+  }
+  .mc-explain.visible { display: block; }
+  .explain-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; color: var(--gold); letter-spacing: 3px; margin-bottom: 6px;
+  }
+
+  .score-box {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 28px;
+    text-align: center;
+    margin-top: 24px;
+  }
+  .score-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 58px; font-weight: 700;
+    margin: 10px 0;
+  }
+  .score-bar-wrap { margin: 16px auto; max-width: 400px; }
+  .score-bar-track {
+    height: 4px; background: var(--border);
+    border-radius: 2px; overflow: hidden;
+  }
+  .score-bar-fill {
+    height: 100%; border-radius: 2px;
+    transition: width 0.8s ease;
+  }
+  .score-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--text3); letter-spacing: 3px; margin-bottom: 4px;
+  }
+  .score-msg { font-size: 14px; color: var(--text3); margin: 10px 0 18px; }
+  .calc-btn {
+    background: var(--gold);
+    color: var(--bg);
+    border: none;
+    padding: 12px 36px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px; letter-spacing: 3px; font-weight: 500;
+    transition: background 0.2s;
+  }
+  .calc-btn:hover { background: var(--gold2); }
+  .reset-btn {
+    background: transparent;
+    border: 1px solid var(--border2);
+    color: var(--text3);
+    padding: 9px 24px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; letter-spacing: 3px;
+  }
+  .progress-tracker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--text4); letter-spacing: 2px;
+    text-align: right; margin-bottom: 16px;
+  }
+
+  .sa-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 24px 22px;
+    margin-bottom: 18px;
+  }
+  .sa-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--gold); letter-spacing: 4px; margin-bottom: 12px;
+  }
+  .sa-q { font-size: 15.5px; color: var(--text); line-height: 1.7; margin-bottom: 14px; }
+  .sa-hint {
+    background: var(--bg3);
+    border: 1px dashed var(--border2);
+    border-radius: 3px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--text3);
+    font-style: italic;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .sa-hint-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-style: normal;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-right: 6px;
+  }
+  .sa-guide {
+    background: #0d1a0e;
+    border: 1px solid #2a4a2e;
+    border-radius: 3px;
+    padding: 14px 16px;
+    display: none;
+    margin-top: 12px;
+  }
+  .sa-guide.visible { display: block; }
+  .sa-guide-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; color: #6ab87a; letter-spacing: 3px; margin-bottom: 8px;
+  }
+  .sa-guide-text { font-size: 13.5px; color: #9ad898; line-height: 1.65; }
+
+  .eq-box {
+    background: #0d1218;
+    border: 1px solid #253040;
+    border-radius: 4px;
+    padding: 24px 22px;
+    margin-top: 32px;
+  }
+  .eq-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--blue); letter-spacing: 4px; margin-bottom: 16px;
+  }
+  .eq-item { margin-bottom: 18px; }
+  .eq-item + .eq-item { padding-top: 18px; border-top: 1px solid #253040; }
+  .eq-lesson {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--blue); letter-spacing: 2px; margin-bottom: 5px;
+  }
+  .eq-q {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-style: italic; color: #dde8f0;
+    line-height: 1.4;
+  }
+  .eq-note {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #253040;
+    font-size: 12.5px; color: #607888; line-height: 1.6;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--border);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px; color: var(--text4); letter-spacing: 3px;
+    position: relative; z-index: 1;
+  }
+
+  @media (max-width: 500px) {
+    .cards-grid { grid-template-columns: 1fr 1fr; }
+    .tabs { gap: 4px; }
+    .tab-btn { padding: 8px 14px; font-size: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="eyebrow">9th Grade World History &middot; Unit 5 &middot; Year-End Review</div>
+  <h1 class="site-title">World Wars &amp; Aftermath</h1>
+  <div class="site-sub">WWI &middot; INTERWAR PERIOD &middot; RISE OF TOTALITARIANISM</div>
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('terms')">TERMS &middot; 18</button>
+    <button class="tab-btn"       onclick="switchTab('mc')">MULTIPLE CHOICE &middot; 30</button>
+    <button class="tab-btn"       onclick="switchTab('sa')">SHORT ANSWER &middot; 5</button>
+  </nav>
+</header>
+
+<main class="main">
+
+  <div id="panel-terms" class="panel active">
+    <div class="section-hd">
+      <h2>Key Terms Flashcards</h2>
+      <p>Tap any card to flip it. Say the definition out loud before you look.</p>
+      <div class="section-rule"></div>
+    </div>
+
+    <div class="lesson-divider">
+      <div class="ld-line" style="background:linear-gradient(90deg,#c9a84c,transparent)"></div>
+      <div class="ld-label" style="color:#c9a84c">L01 &middot; WORLD WAR I</div>
+      <div class="ld-line" style="background:linear-gradient(90deg,transparent,#c9a84c)"></div>
+    </div>
+    <div class="cards-grid" id="cards-l01"></div>
+
+    <div class="lesson-divider">
+      <div class="ld-line" style="background:linear-gradient(90deg,#7cb5c8,transparent)"></div>
+      <div class="ld-label" style="color:#7cb5c8">L02 &middot; THE INTERWAR PERIOD</div>
+      <div class="ld-line" style="background:linear-gradient(90deg,transparent,#7cb5c8)"></div>
+    </div>
+    <div class="cards-grid" id="cards-l02"></div>
+  </div>
+
+  <div id="panel-mc" class="panel">
+    <div class="section-hd">
+      <h2>30-Question Test Bank</h2>
+      <p>Select your answer, then reveal the explanation. Score yourself at the bottom when you&rsquo;re done.</p>
+      <div class="section-rule"></div>
+    </div>
+    <div class="progress-tracker" id="mc-progress">0 / 30 answered</div>
+
+    <div id="mc-l01-header" class="mc-section-label">
+      <div class="msl-lesson">&#9656; LESSON 01 &mdash; Q1&ndash;Q15</div>
+      <div class="msl-title">World War I: Causes, Escalation &amp; Consequences</div>
+    </div>
+    <div id="mc-container-l01"></div>
+
+    <div id="mc-l02-header" class="mc-section-label" style="margin-top:36px">
+      <div class="msl-lesson">&#9656; LESSON 02 &mdash; Q16&ndash;Q30</div>
+      <div class="msl-title">The Interwar Period: How a Democracy Collapses</div>
+    </div>
+    <div id="mc-container-l02"></div>
+
+    <div class="score-box" id="score-box">
+      <div class="score-label">READY TO SCORE?</div>
+      <p class="score-msg">Answer as many questions as you can, then calculate your result.</p>
+      <button class="calc-btn" onclick="calcScore()">CALCULATE SCORE</button>
+      <div id="score-result" style="display:none">
+        <div class="score-label" style="margin-top:16px">FINAL SCORE</div>
+        <div class="score-big" id="score-num"></div>
+        <div class="score-bar-wrap">
+          <div class="score-bar-track"><div class="score-bar-fill" id="score-fill"></div></div>
+        </div>
+        <p class="score-msg" id="score-msg"></p>
+        <button class="reset-btn" onclick="resetAll()">RESET &amp; TRY AGAIN</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-sa" class="panel">
+    <div class="section-hd">
+      <h2>Short Answer &amp; Synthesis</h2>
+      <p>Talk through your answer out loud first &mdash; then reveal the guide and compare.</p>
+      <div class="section-rule"></div>
+    </div>
+    <div id="sa-container"></div>
+
+    <div class="eq-box">
+      <div class="eq-eyebrow">THE TWO ESSENTIAL QUESTIONS &mdash; KNOW THESE COLD</div>
+      <div class="eq-item">
+        <div class="eq-lesson">L01 &middot; WWI</div>
+        <div class="eq-q">&ldquo;Was World War I inevitable, or could it have been avoided?&rdquo;</div>
+      </div>
+      <div class="eq-item">
+        <div class="eq-lesson">L02 &middot; INTERWAR</div>
+        <div class="eq-q">&ldquo;How does a democracy collapse?&rdquo;</div>
+      </div>
+      <div class="eq-note">
+        Either essential question could appear as your final essay. Be ready to use specific evidence &mdash; MAIN causes, the assassination, trench warfare, the Treaty of Versailles, hyperinflation, the Great Depression, fascism, and the four steps of Hitler&rsquo;s legal takeover.
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>MR. SHARP &middot; 9TH GRADE WORLD HISTORY &middot; UNIT 5 &middot; YEAR-END REVIEW SESSION &middot; 2026</footer>
+
+<script>
+const TERMS = {
+  l01: [
+    { term:"MAIN", def:"The four long-term causes of WWI: Militarism, Alliances, Imperialism, and Nationalism. Each made Europe more unstable before the war began." },
+    { term:"Militarism", def:"Building up armed forces and treating military strength as a primary source of national power. Industrialization made it more dangerous — nations could produce more weapons, ships, and armies faster than ever." },
+    { term:"Alliances", def:"Agreements between countries to defend one another. They turned a local Austro-Serbian conflict into a world war through a chain reaction: one country attacked, its allies followed, then their allies followed." },
+    { term:"Imperialism", def:"Countries extending control over other lands for power, resources, trade, or prestige. European nations competing for colonies increased rivalry and distrust between the major powers." },
+    { term:"Nationalism", def:"Strong loyalty and pride in one's nation or ethnic group. In Europe it fueled rivalry between nations and independence movements within multi-ethnic empires, increasing tension across the continent." },
+    { term:"Archduke Franz Ferdinand", def:"Heir to the Austro-Hungarian throne. Assassinated by Serbian nationalist Gavrilo Princip in Sarajevo on June 28, 1914. His death was the spark — not the root cause — of WWI." },
+    { term:"Trench Warfare", def:"A system of long dug-in defensive positions used along the Western Front. Industrialized weapons (machine guns, artillery, barbed wire, chemical weapons) made open movement suicidal, creating a brutal, deadly stalemate." },
+    { term:"Treaty of Versailles (1919)", def:"The peace agreement ending WWI. Germany was forced to accept war guilt, pay $33 billion in reparations, lose territory, and face military restrictions. Most historians argue it planted the seeds of WWII." },
+  ],
+  l02: [
+    { term:"Weimar Republic", def:"Germany's democratic government formed in 1919 after WWI, named after the city of Weimar. Born in defeat and blamed by many Germans for accepting the hated Treaty of Versailles — it had 14 chancellors in 14 years." },
+    { term:"Reparations", def:"War payments Germany was forced to make to Allied nations — totaling roughly $33 billion USD. To pay them, the Weimar government printed money, triggering catastrophic hyperinflation." },
+    { term:"Hyperinflation", def:"Extreme rapid price increases where money loses almost all value. By 1923, 4.2 trillion German marks equaled one U.S. dollar. Families who saved their entire lives were wiped out in days." },
+    { term:"Great Depression", def:"The global economic catastrophe triggered by the U.S. stock market crash of October 1929. American banks immediately recalled loans to Germany, collapsing factories overnight — devastating a nation already weakened by war debt and hyperinflation." },
+    { term:"Fascism", def:"A political system placing the nation above the individual, demanding loyalty to one powerful leader, rejecting democracy as weak, and using extreme nationalism, propaganda, and violence to hold power." },
+    { term:"Propaganda", def:"Information spread systematically to shape what people believe and do. The Nazi regime used mass rallies, radio, film, and posters to manufacture loyalty and control public opinion at a massive scale." },
+    { term:"Scapegoating", def:"Blaming a specific group for national problems even when they are not responsible. Hitler blamed Jewish people, communists, and others for Germany's economic collapse and post-WWI humiliation." },
+    { term:"Enabling Act (1933)", def:"A law passed by Germany's parliament — under intimidation — giving Hitler the power to rule by decree and bypass parliament entirely. Democracy used its own legal rules to vote itself out of existence." },
+    { term:"Reichstag Fire (Feb 1933)", def:"Germany's parliament building was burned. Hitler blamed Communist terrorists and used the public fear it created to suspend civil liberties — free speech, free press, freedom of assembly — via emergency decree. All technically legal." },
+    { term:"Benito Mussolini", def:"The first fascist dictator in Europe. Took power in Italy in 1922 by marching on Rome with armed followers. Banned opposition, controlled the press, and called himself Il Duce — 'The Leader.' Served as Hitler's direct model." },
+  ]
+};
+
+const MC = [
+  {
+    q: "What does the acronym MAIN stand for in the context of WWI's causes?",
+    opts: ["Monarchy, Armaments, Invasion, Nationalism","Militarism, Alliances, Imperialism, Nationalism","Mobilization, Arms, Industry, Nationalism","Militarism, Alliances, Industry, Nationalism"],
+    ans: 1, lesson:"l01",
+    explain:"MAIN is the standard framework historians use to organize the four long-term causes of WWI: Militarism, Alliances, Imperialism, and Nationalism. Each one made Europe increasingly unstable before the war started."
+  },
+  {
+    q: "Militarism contributed to WWI by encouraging European nations to:",
+    opts: ["Reduce their armies to save money for economic growth.","Build up armed forces, produce better weapons, and view military strength as a source of national power.","Form defensive alliances to prevent war through deterrence.","Colonize new territories to fund their armies."],
+    ans: 1, lesson:"l01",
+    explain:"Militarism meant nations competed in arms races — building bigger armies, more powerful navies, and more deadly weapons. Industrialization accelerated this by enabling faster, cheaper weapons production."
+  },
+  {
+    q: "How did the alliance system in Europe make a small conflict more dangerous?",
+    opts: ["Alliances allowed nations to negotiate peacefully before fighting.","Alliances created a chain reaction — when one country was attacked, its allies were pulled in, turning a local crisis into a world war.","Alliances gave smaller nations the ability to resist larger empires.","Alliances forced countries to share resources and avoid conflict."],
+    ans: 1, lesson:"l01",
+    explain:"The alliance system meant no conflict could stay local. When Austria-Hungary moved against Serbia, Russia stepped in, pulling in Germany, which pulled in France, which brought in Britain. One assassination triggered the whole chain."
+  },
+  {
+    q: "Imperialism increased tensions between European nations primarily because:",
+    opts: ["European nations disagreed on how to govern their home populations.","Competing for colonies, resources, and global influence created rivalry and distrust between the major powers.","Colonies demanded independence, causing European nations to unite against them.","Industrialization made colonies unnecessary, angering the nations that had them."],
+    ans: 1, lesson:"l01",
+    explain:"Industrial nations needed resources and markets. Competition for colonies brought European powers into direct rivalry with one another — especially Britain and Germany — increasing the distrust and tension that made war more likely."
+  },
+  {
+    q: "Extreme nationalism in pre-WWI Europe contributed to war by:",
+    opts: ["Encouraging nations to form a unified European government.","Creating shared identity across different ethnic groups within empires.","Fueling rivalry between nations, ethnic tension, and independence movements that destabilized empires like Austria-Hungary.","Reducing competition because nations felt secure in their own identities."],
+    ans: 2, lesson:"l01",
+    explain:"Nationalism made nations proud and competitive — but it also created serious ethnic tensions inside multi-ethnic empires. Groups within Austria-Hungary and the Ottoman Empire wanted independence, adding another layer of instability."
+  },
+  {
+    q: "Archduke Franz Ferdinand was assassinated on June 28, 1914, in Sarajevo. Who killed him and why does it matter historically?",
+    opts: ["A German spy, to give Germany an excuse to invade France.","An Austrian nationalist protesting the emperor's policies.","A Serbian nationalist — his death triggered the alliance chain reaction that escalated into WWI.","A British agent trying to prevent Austro-Hungarian expansion."],
+    ans: 2, lesson:"l01",
+    explain:"Gavrilo Princip, a Serbian nationalist, killed Franz Ferdinand. Austria-Hungary blamed Serbia, issued an ultimatum, then declared war — activating the alliance system and pulling in Russia, Germany, France, and Britain within weeks."
+  },
+  {
+    q: "Historians call the assassination of Archduke Franz Ferdinand the 'spark' rather than the 'cause' of WWI. What does this distinction mean?",
+    opts: ["The assassination was entirely unrelated to the start of WWI.","The MAIN causes had already built an unstable system; the assassination triggered it — but the deeper forces were already in place.","The assassination directly and singlehandedly caused WWI with no other factors involved.","The 'cause' was actually the Treaty of Versailles signed before the war."],
+    ans: 1, lesson:"l01",
+    explain:"A spark can only start a fire if fuel is already there. The MAIN conditions — militarism, alliances, imperialism, nationalism — had built pressure for years. The assassination was the moment that ignited the system, not the reason the system was explosive."
+  },
+  {
+    q: "After Archduke Franz Ferdinand was assassinated, what was the correct sequence of nations entering WWI?",
+    opts: ["Britain → France → Russia → Germany → Austria-Hungary","Austria-Hungary attacked Serbia → Russia supported Serbia → Germany backed Austria-Hungary → France supported Russia → Britain entered after Germany violated Belgian neutrality","Serbia attacked Austria-Hungary → Germany invaded France → Russia declared war on Britain","Germany invaded Belgium → Britain attacked Austria-Hungary → Russia stayed neutral"],
+    ans: 1, lesson:"l01",
+    explain:"This is the alliance chain in order. Austria-Hungary blamed Serbia and attacked. Russia, allied with Serbia, mobilized. Germany, allied with Austria-Hungary, declared war on Russia and France. Britain entered when Germany violated Belgian neutrality."
+  },
+  {
+    q: "Why did many military leaders in 1914 expect a short war, and why were they wrong?",
+    opts: ["They assumed allies would refuse to join, keeping the conflict small.","They expected a quick victory because industrialization had made armies mobile, but industrialized defensive weapons — machine guns, artillery, barbed wire — actually created stalemate.","They planned to use chemical weapons immediately and end the war in days.","They believed the Treaty of Versailles would be signed within months."],
+    ans: 1, lesson:"l01",
+    explain:"Military planners (like Germany's Schlieffen Plan) expected fast movement and quick decisive battles. Instead, industrialized weapons made defense far stronger than offense — machine guns and artillery mowed down attackers — forcing armies into trenches."
+  },
+  {
+    q: "Trench warfare developed in WWI primarily because:",
+    opts: ["Generals on both sides were incompetent and refused to fight.","Industrialized weapons made open battlefield movement suicidal — soldiers dug in for protection because crossing open ground meant certain death.","Both sides ran out of ammunition too quickly to fight in the open.","The terrain in France was naturally full of trenches."],
+    ans: 1, lesson:"l01",
+    explain:"Machine guns could fire hundreds of rounds per minute. Artillery could destroy formations from miles away. Barbed wire slowed advances. Open movement meant mass casualties with no territorial gain — so armies dug in, creating years of stalemate."
+  },
+  {
+    q: "Which of the following was NOT a weapon or technology that made WWI especially deadly?",
+    opts: ["Machine guns","Chemical weapons (poison gas)","Nuclear bombs","Heavy artillery"],
+    ans: 2, lesson:"l01",
+    explain:"Nuclear weapons did not exist until 1945 (WWII). WWI introduced industrial-scale killing through machine guns, heavy artillery, barbed wire, and chemical weapons like mustard gas — all products of industrialization applied to warfare."
+  },
+  {
+    q: "The Treaty of Versailles (1919) included all of the following EXCEPT:",
+    opts: ["Germany accepting war guilt through the 'war guilt clause'","Germany being required to pay approximately $33 billion in reparations","Germany gaining new territories as compensation for wartime losses","Germany facing strict military restrictions"],
+    ans: 2, lesson:"l01",
+    explain:"Germany did not gain territory — it lost territory. The treaty stripped Germany of land, blamed it for the war (war guilt clause), demanded $33B in reparations, and severely restricted its military. These punishments created the conditions for future resentment."
+  },
+  {
+    q: "How did industrialization connect to both the causes AND the conduct of WWI?",
+    opts: ["Industrialization had no connection to how WWI was fought — it only affected economics.","Industrialization fueled militarism and competition (cause), and then produced the deadly weapons and technologies that made the war long and devastating (conduct).","Industrialization prevented war by making nations economically dependent on each other.","Industrialization caused WWI by creating too many workers who needed wars for employment."],
+    ans: 1, lesson:"l01",
+    explain:"Industrialization is the through-line: it increased national production (enabling arms races and militarism), fueled competition for resources (imperialism), and then created the weapons — machine guns, artillery, chemical weapons — that made WWI uniquely devastating."
+  },
+  {
+    q: "Many historians argue that the Treaty of Versailles, while ending WWI, helped cause WWII. What is the core of that argument?",
+    opts: ["The treaty gave Germany too much power, making it dangerous again.","By humiliating Germany with blame, crushing reparations, and military restrictions, the treaty created economic devastation and deep resentment that extremists like Hitler later exploited.","The treaty ignored Germany entirely, leaving a power vacuum in Europe.","The treaty was so generous that Germany felt strong enough to start another war immediately."],
+    ans: 1, lesson:"l01",
+    explain:"The logic: Treaty → war guilt + reparations → economic collapse + humiliation → Weimar Republic loses public trust → desperate population → Hitler exploits resentment and promises restoration. The peace settlement planted the seeds of the next conflict."
+  },
+  {
+    q: "A student argues: 'WWI was caused entirely by the assassination of Archduke Franz Ferdinand.' What is the strongest critique of this claim?",
+    opts: ["The assassination never actually happened — it was wartime propaganda.","This ignores the MAIN causes that had built an unstable system for decades. The assassination was the trigger, not the root cause — without those pre-existing tensions, one assassination would not have become a world war.","The student is correct — the assassination was both the cause and the trigger.","The correct cause was actually Nationalism alone, not the assassination at all."],
+    ans: 1, lesson:"l01",
+    explain:"Historians distinguish between underlying causes and immediate triggers. If Europe had no alliances, less militarism, and fewer imperial rivalries, the assassination might have remained a serious bilateral dispute — not a world war. The MAIN causes made the assassination explosive."
+  },
+  {
+    q: "What was the Weimar Republic, and why was it in a weak position from the very beginning?",
+    opts: ["Germany's military government that won WWI; weak because it had too few soldiers","Germany's democratic government formed in 1919; weak because many Germans blamed it for accepting the humiliating Treaty of Versailles and it inherited a devastated economy","A council of Allied nations that governed Germany after WWI; weak because it lacked political support from German citizens","A communist government that briefly controlled Germany; weak because it rejected democracy"],
+    ans: 1, lesson:"l02",
+    explain:"The Weimar Republic was born in defeat. It signed the treaty Germans hated, inherited a shattered economy, and faced constant political attacks from both the left and right. 14 chancellors in 14 years shows how fragile it was — no one could hold it together."
+  },
+  {
+    q: "To pay WWI reparations, the Weimar government printed large amounts of money. What was the consequence?",
+    opts: ["Germany's economy quickly recovered and reparations were paid off by 1922","The extra money funded massive public works projects that reduced unemployment","Hyperinflation set in — by 1923, 4.2 trillion marks equaled one U.S. dollar, wiping out family savings overnight","The printed money was used to build Germany's military back up secretly"],
+    ans: 2, lesson:"l02",
+    explain:"Printing money without economic growth causes inflation — and in Germany's case, catastrophic hyperinflation. At its peak, the mark was so worthless that people reportedly burned it for heat because it was cheaper than firewood. Decades of savings disappeared in days."
+  },
+  {
+    q: "At its worst point in 1923, how many German marks did it take to equal one U.S. dollar?",
+    opts: ["About 1,000 marks — a significant but manageable devaluation","About 1 million marks — serious inflation affecting purchasing power","4.2 trillion marks — rendering the currency essentially worthless","About 100 marks — a modest decrease from pre-war values"],
+    ans: 2, lesson:"l02",
+    explain:"4.2 trillion marks per dollar is the number to remember — it represents a complete collapse of currency value. This isn't just statistics: it meant a person's entire life savings might buy a loaf of bread. It made ordinary Germans deeply vulnerable to political extremism."
+  },
+  {
+    q: "What event in October 1929 triggered Germany's second major economic catastrophe of the Interwar Period?",
+    opts: ["Germany officially defaulted on all reparation payments to the Allies","The United States stock market crashed, causing American banks to immediately recall loans to Germany","A severe drought destroyed Germany's agricultural production for three years","Britain imposed a full trade blockade on German exports to weaken their economy"],
+    ans: 1, lesson:"l02",
+    explain:"The Wall Street Crash of 1929 was global in its effects. American banks had loaned heavily to Germany during the mid-1920s recovery period. When the crash hit, banks recalled those loans instantly — and German factories that depended on that capital collapsed overnight."
+  },
+  {
+    q: "By 1932, the unemployment rate in Germany had reached approximately:",
+    opts: ["5% — elevated but within normal range for a recovering economy","15% — serious but similar to other European nations","33% — nearly 1 in 3 German workers had no job","50% — half the entire German workforce was unemployed"],
+    ans: 2, lesson:"l02",
+    explain:"6 million unemployed — roughly 1 in 3 workers — by 1932. This is the context in which Hitler rose. Entire cities had lines for soup kitchens. The Weimar government had no effective solution. Desperation on this scale makes populations vulnerable to radical leaders."
+  },
+  {
+    q: "What dramatic political shift did the Great Depression produce in Germany's parliament between 1930 and 1932?",
+    opts: ["The Social Democrats won a majority and strengthened the Weimar Republic","The Communist Party took full control of the German parliament","The Nazi Party surged from 12 to 107 parliament seats as unemployment and desperation grew","The Nazi Party remained a small fringe movement and lost influence during the crisis"],
+    ans: 2, lesson:"l02",
+    explain:"This is one of the clearest demonstrations of how economic catastrophe produces political extremism. As the Depression deepened and the Weimar government failed to respond, millions of desperate voters turned to the Nazi Party's promises of strength, restoration, and revenge."
+  },
+  {
+    q: "Fascism, as practiced by Hitler and Mussolini, is best defined as:",
+    opts: ["A democratic system that emphasizes economic equality and workers' rights","A political system placing the nation above the individual, demanding loyalty to one powerful leader, using nationalism and violence to hold power while rejecting democracy as weak","An economic policy focused on free markets and international trade","A religious movement combining Christian values with strong national identity"],
+    ans: 1, lesson:"l02",
+    explain:"Fascism's defining features: ultra-nationalism, anti-democracy, cult of the leader, use of propaganda and violence, suppression of opposition. It positioned itself as the opposite of both communist collectivism and liberal democracy — offering a 'third way' of national strength."
+  },
+  {
+    q: "How did the Nazi Party use propaganda to gain and maintain power in Germany?",
+    opts: ["By publishing honest economic analysis that convinced Germans their policies would work","By using mass rallies, radio broadcasts, films, and posters to manufacture loyalty, simplify complex problems, create enemies, and shape what millions of Germans believed","By suppressing all media entirely so no political discussion could occur","By funding independent newspapers to allow free debate about Nazi policies"],
+    ans: 1, lesson:"l02",
+    explain:"Nazi propaganda was sophisticated and total. Joseph Goebbels controlled every form of media. The goal wasn't just to persuade — it was to saturate German culture with Nazi imagery, messaging, and scapegoats until alternative viewpoints became nearly invisible."
+  },
+  {
+    q: "Scapegoating, as used by Hitler, means:",
+    opts: ["Taking responsibility for Germany's economic problems and promising specific solutions","Blaming Jewish people, communists, and others for Germany's economic collapse and post-WWI humiliation — even though they were not responsible","Creating a policy of economic reform to address Germany's real structural problems","Building alliances with neighboring nations to share Germany's economic burden"],
+    ans: 1, lesson:"l02",
+    explain:"Scapegoating channels collective anger toward a specific group. It's politically powerful because it provides a simple explanation for complex problems and a clear enemy to fight. Hitler used it to explain Germany's defeat, economic collapse, and post-war humiliation."
+  },
+  {
+    q: "Who was the first fascist dictator in Europe, and why does this matter for understanding Hitler's rise?",
+    opts: ["Adolf Hitler — Germany was the first fascist state in history","Francisco Franco — his Spanish Civil War victory inspired Mussolini and Hitler","Benito Mussolini of Italy — he took power in 1922 and served as Hitler's direct model, proving fascism could work","Joseph Stalin — his Soviet model was copied by European fascists"],
+    ans: 2, lesson:"l02",
+    explain:"Mussolini mattered because he proved the model worked. He marched on Rome in 1922, pressured Italy's king into handing him power, banned opposition, and built a fascist state. Hitler studied Mussolini carefully — his tactics, his propaganda, his consolidation of power."
+  },
+  {
+    q: "How did Hitler initially come to power in Germany in January 1933?",
+    opts: ["He led a violent military coup that overthrew the Weimar government overnight","He was elected by a majority of German voters in a free and fair presidential election","He was legally appointed Chancellor through a political deal — conservative politicians wrongly believed they could control him","He was installed by the German military, which had grown tired of the Weimar Republic"],
+    ans: 2, lesson:"l02",
+    explain:"Hitler was appointed Chancellor legally — no coup, no violence. Conservative politicians thought they could use his political base (the Nazis had the largest single bloc of seats) and then control him. This was one of the most catastrophic political miscalculations in history."
+  },
+  {
+    q: "What was the Reichstag Fire (February 1933), and how did Hitler use it?",
+    opts: ["A Nazi attack on a Jewish synagogue used to intimidate Jewish communities","Germany's parliament building burned — Hitler blamed Communists and used public fear to pass emergency decrees suspending free speech, free press, and freedom of assembly, all legally","A British bombing raid that Hitler used to declare war on Britain","A workers' strike that Hitler violently suppressed to show his authority"],
+    ans: 1, lesson:"l02",
+    explain:"Whether the Communists actually set the fire remains disputed. What matters historically is how Hitler used it: to manufacture a crisis, create fear, and justify emergency powers that suspended the civil liberties protecting German citizens from authoritarian government."
+  },
+  {
+    q: "The Enabling Act (March 1933) was significant because:",
+    opts: ["It created Germany's first democratic constitution after WWI","It gave Hitler the legal power to rule by decree and bypass parliament — passed by parliament itself under intimidation, meaning democracy voted to legally end itself","It banned the Nazi Party from participating in future elections","It gave the German military authority to arrest political opponents without a trial"],
+    ans: 1, lesson:"l02",
+    explain:"The Enabling Act is the hinge point. Once parliament voted — under SA intimidation, with opposition members arrested or absent — to give Hitler decree power, the legislative branch became irrelevant. It passed by the exact numbers required. Technically, completely legal."
+  },
+  {
+    q: "After passing the Enabling Act, how did Hitler consolidate total control of Germany by 1934?",
+    opts: ["He held new elections to strengthen his democratic mandate from German voters","He banned all other political parties, abolished trade unions, removed judges and teachers who opposed him, shut down the free press, and merged the offices of Chancellor and President into Der Führer after Hindenburg died","He negotiated power-sharing agreements with other political parties in parliament","He invited the military to govern jointly with the Nazi Party to maintain democratic checks"],
+    ans: 1, lesson:"l02",
+    explain:"After the Enabling Act, the dismantling was systematic and fast: parties banned, unions crushed, media controlled, opposition removed. When Hindenburg died in 1934, Hitler merged Chancellor and President into one office. Within 18 months of his legal appointment, Germany was a one-party totalitarian state."
+  },
+  {
+    q: "Which of the following BEST traces the complete cause-and-effect chain from WWI to Hitler's dictatorship?",
+    opts: ["Archduke assassination → Germany wins WWI → Weimar prosperity → Hitler's military coup","Treaty of Versailles → Weimar Republic weakened + hyperinflation → Great Depression recalled U.S. loans → mass unemployment → extremism rises → Hitler appointed Chancellor → legal dismantling of democracy","Great Depression → Germany signs Treaty of Versailles → Nazi Party founded → Enabling Act passed","Hyperinflation → WWI → Treaty → Enabling Act → Weimar Republic formed"],
+    ans: 1, lesson:"l02",
+    explain:"This is the complete chain you traced across both lessons: Treaty's punishments destabilized the Weimar Republic → hyperinflation destroyed savings → the Depression destroyed jobs → desperate people turned to extremism → Hitler gained power legally → then used legal tools to destroy democracy from within."
+  },
+];
+
+const SA = [
+  {
+    label:"SA-1 &middot; CAUSE VS. TRIGGER",
+    q:"Explain the difference between a long-term cause and an immediate trigger in history. Using WWI as your example, was the assassination of Archduke Franz Ferdinand the cause of WWI or the trigger? Defend your answer with at least two pieces of specific evidence.",
+    hint:"Think about what MAIN conditions already existed in Europe before June 28, 1914. What did the assassination actually do — create those conditions, or activate them?",
+    guide:"Strong answers clearly distinguish long-term causes (MAIN: Militarism, Alliances, Imperialism, Nationalism — built over decades) from the immediate trigger (the assassination activated the alliance chain reaction). Key argument: without the MAIN conditions, one assassination between Austria-Hungary and Serbia would not have become a world war. Evidence might include: the alliance chain reaction pulling in 6+ nations within weeks, OR the pre-war arms race showing militarism was already at dangerous levels."
+  },
+  {
+    label:"SA-2 &middot; INDUSTRIALIZATION &amp; WARFARE",
+    q:"Explain specifically how industrialization transformed warfare during WWI. Give at least two concrete examples of how industrial technology shaped what the war looked like for soldiers on the ground.",
+    hint:"What could industrial factories produce that earlier wars couldn't? Think about both offense and defense. Why couldn't armies break through enemy lines even when they wanted to?",
+    guide:"Machine guns fired hundreds of rounds per minute — crossing open ground meant mass casualties instantly. Heavy artillery could destroy positions from miles away. Chemical weapons (mustard gas, chlorine) added a new dimension of horror. Barbed wire slowed any advance. The result: industrialization made defensive positions so powerful that neither side could advance, creating trench stalemate with massive casualties but minimal territorial change. The key insight: industrialization increased killing power much faster than it improved mobility or strategy."
+  },
+  {
+    label:"SA-3 &middot; TREATY OF VERSAILLES &rarr; WWII",
+    q:"Trace the specific cause-and-effect steps from the Treaty of Versailles (1919) to the conditions that produced Hitler's rise in Germany. How did a peace treaty help cause the next war?",
+    hint:"Start with what the treaty actually did to Germany. Then trace what each consequence led to politically and economically. How did those consequences create the environment Hitler needed?",
+    guide:"Treaty &rarr; (1) war guilt clause humiliated Germany + blamed it entirely for the war, (2) $33B in reparations caused economic strain &rarr; Weimar government printed money &rarr; hyperinflation 1923 wiped out savings, (3) military restrictions left Germany defenseless, (4) lost territory angered German nationalists. All of this &rarr; Weimar Republic blamed and distrusted by German population &rarr; then Great Depression (1929) wiped out any remaining stability &rarr; 6 million unemployed by 1932 &rarr; desperate population receptive to Hitler's promises of restoration, vengeance, and scapegoats. The peace that was meant to end war instead created the conditions for the next one."
+  },
+  {
+    label:"SA-4 &middot; HOW DEMOCRACY LEGALLY DIED",
+    q:"Hitler did not seize power through a violent military coup. Explain the four legal steps by which he dismantled Germany's democracy between January 1933 and mid-1934. Then answer: why is dismantling democracy from the inside more dangerous than an obvious military takeover?",
+    hint:"Walk through each step in order — what happened, and what legal authority or mechanism was used. Then think about the 'why more dangerous' question: if it looks legal, what can people do to resist?",
+    guide:"Step 1 (Jan 1933): Appointed Chancellor through a legal political deal — no coup, no violence, a handshake. Conservative politicians thought they could control him. Step 2 (Feb 1933): Reichstag Fire — emergency decrees suspended free speech, free press, freedom of assembly — legally under existing Weimar emergency powers. Step 3 (Mar 1933): Enabling Act — parliament voted, under intimidation, to give Hitler decree power, bypassing itself entirely. Passed by the numbers required. Step 4 (1933&ndash;34): All other parties banned, unions abolished, press shut down, opponents removed. When Hindenburg died 1934, Hitler merged both offices. Why more dangerous: a military coup is obvious — people recognize it as an attack on democracy and may resist. When it looks legal at every step, the moment to say 'this has gone too far' is never clear. Citizens, courts, and institutions keep deferring to legal process until the process itself is gone."
+  },
+  {
+    label:"SA-5 &middot; FULL SYNTHESIS",
+    q:"Write a structured argument answering: How does a democracy collapse? Use Germany's specific history from 1919&ndash;1934 as your evidence. Your response must include: a clear claim, at least two specific pieces of evidence, and reasoning that explains how the evidence proves your claim.",
+    hint:"Use the sentence starters from class: 'A democracy can collapse when ___ because ___. Evidence from Germany includes ___.' Don't just list facts — explain how each piece of evidence proves your claim about the mechanism of collapse.",
+    guide:"Strong claim: A democracy collapses when economic crisis destroys public trust in democratic institutions AND a demagogue successfully channels that desperation into political extremism — using the democracy's own legal structures to dismantle it from within. Evidence: (1) Weimar's hyperinflation (4.2T marks/$1) + Great Depression (1 in 3 unemployed) &rarr; public stopped trusting democracy to protect them. (2) Nazi Party surge from 12 to 107 seats shows economic desperation directly translating into extremist political support. (3) The Enabling Act — parliament legally voted to give Hitler decree power — shows how legal structures can be used against themselves when institutions are already weakened. Reasoning: connects evidence to mechanism: it wasn't just that Germany had economic problems — it's that those problems stripped democracy of legitimacy at the exact moment a skilled demagogue was available to exploit the crisis."
+  }
+];
+
+function buildCards(terms, containerId, color) {
+  const c = document.getElementById(containerId);
+  terms.forEach((t, i) => {
+    const id = containerId + i;
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.id = id;
+    el.innerHTML = `
+      <div class="card-front">
+        <div class="card-term">${t.term}</div>
+        <div class="card-tap">TAP TO REVEAL DEFINITION</div>
+        <div class="card-flip-icon">&#8635;</div>
+      </div>
+      <div class="card-back">
+        <div class="card-back-label" style="color:${color}">${t.term.toUpperCase()}</div>
+        <div class="card-def">${t.def}</div>
+        <div class="card-close">CLOSE &#8635;</div>
+      </div>`;
+    el.addEventListener('click', () => el.classList.toggle('flipped'));
+    c.appendChild(el);
+  });
+}
+buildCards(TERMS.l01, 'cards-l01', '#c9a84c');
+buildCards(TERMS.l02, 'cards-l02', '#7cb5c8');
+
+let answered = {};
+
+function buildMC() {
+  const l01 = document.getElementById('mc-container-l01');
+  const l02 = document.getElementById('mc-container-l02');
+
+  MC.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'mc-card';
+    card.id = `mc-card-${qi}`;
+    const globalNum = qi + 1;
+
+    let optsHtml = q.opts.map((o, oi) =>
+      `<button class="mc-opt" id="opt-${qi}-${oi}" onclick="selectOpt(${qi},${oi})">
+        <span class="mc-opt-letter">${String.fromCharCode(65+oi)}.</span>${o}
+      </button>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="mc-num">Q${globalNum} &nbsp;&middot;&nbsp; ${q.lesson === 'l01' ? 'LESSON 01 &middot; WWI' : 'LESSON 02 &middot; INTERWAR'}</div>
+      <div class="mc-q">${q.q}</div>
+      <div class="mc-opts">${optsHtml}</div>
+      <div class="mc-feedback" id="fb-${qi}" style="display:none">
+        <div class="mc-verdict" id="verdict-${qi}"></div>
+        <button class="reveal-btn" onclick="revealExplain(${qi})">SHOW EXPLANATION</button>
+        <div class="mc-explain" id="explain-${qi}">
+          <div class="explain-label">WHY THIS ANSWER</div>
+          ${q.explain}
+        </div>
+      </div>`;
+
+    (q.lesson === 'l01' ? l01 : l02).appendChild(card);
+  });
+}
+buildMC();
+
+function selectOpt(qi, oi) {
+  if (answered[qi] !== undefined) return;
+  answered[qi] = oi;
+  updateProgress();
+
+  const correct = MC[qi].ans;
+  MC[qi].opts.forEach((_, i) => {
+    const btn = document.getElementById(`opt-${qi}-${i}`);
+    btn.disabled = true;
+    if (i === correct) btn.classList.add('correct');
+    else if (i === oi && i !== correct) btn.classList.add('wrong');
+  });
+
+  const fb = document.getElementById(`fb-${qi}`);
+  fb.style.display = 'block';
+  const verdict = document.getElementById(`verdict-${qi}`);
+  if (oi === correct) {
+    verdict.textContent = '✓ CORRECT';
+    verdict.className = 'mc-verdict v-correct';
+  } else {
+    verdict.textContent = '✗ INCORRECT — correct answer highlighted above';
+    verdict.className = 'mc-verdict v-wrong';
+  }
+}
+
+function revealExplain(qi) {
+  document.getElementById(`explain-${qi}`).classList.add('visible');
+}
+
+function updateProgress() {
+  const count = Object.keys(answered).length;
+  document.getElementById('mc-progress').textContent = `${count} / 30 answered`;
+}
+
+function calcScore() {
+  let correct = 0;
+  MC.forEach((q, i) => { if (answered[i] === q.ans) correct++; });
+  const pct = Math.round((correct / 30) * 100);
+
+  document.getElementById('score-result').style.display = 'block';
+  document.querySelector('.calc-btn').style.display = 'none';
+
+  const numEl = document.getElementById('score-num');
+  numEl.textContent = `${correct}/30`;
+  numEl.style.color = pct >= 80 ? '#6ab87a' : pct >= 60 ? '#c9a84c' : '#c85858';
+
+  const fill = document.getElementById('score-fill');
+  fill.style.width = '0%';
+  fill.style.background = pct >= 80 ? '#6ab87a' : pct >= 60 ? '#c9a84c' : '#c85858';
+  setTimeout(() => { fill.style.width = pct + '%'; }, 50);
+
+  const msgs = [
+    [90, "Outstanding — you're ready for the test. Review any misses."],
+    [80, "Strong work — go back and review the questions you missed."],
+    [70, "Good foundation — spend time on the explanations for misses."],
+    [60, "Keep pushing — re-read the terms and do this again."],
+    [0,  "More review needed — go back through flashcards and try again."]
+  ];
+  document.getElementById('score-msg').textContent =
+    msgs.find(([min]) => pct >= min)[1];
+}
+
+function resetAll() {
+  answered = {};
+  updateProgress();
+  MC.forEach((_, qi) => {
+    MC[qi].opts.forEach((_, oi) => {
+      const btn = document.getElementById(`opt-${qi}-${oi}`);
+      btn.disabled = false;
+      btn.className = 'mc-opt';
+    });
+    document.getElementById(`fb-${qi}`).style.display = 'none';
+    document.getElementById(`explain-${qi}`).classList.remove('visible');
+  });
+  document.getElementById('score-result').style.display = 'none';
+  document.querySelector('.calc-btn').style.display = 'inline-block';
+}
+
+function buildSA() {
+  const c = document.getElementById('sa-container');
+  SA.forEach((s, i) => {
+    const el = document.createElement('div');
+    el.className = 'sa-card';
+    el.innerHTML = `
+      <div class="sa-label">${s.label}</div>
+      <div class="sa-q">${s.q}</div>
+      <div class="sa-hint"><span class="sa-hint-label">THINK ABOUT</span>${s.hint}</div>
+      <button class="reveal-btn" onclick="revealSA(${i})">REVEAL ANSWER GUIDE</button>
+      <div class="sa-guide" id="sa-guide-${i}">
+        <div class="sa-guide-label">ANSWER GUIDE &mdash; TEACHER &amp; STUDENT REVIEW</div>
+        <div class="sa-guide-text">${s.guide}</div>
+      </div>`;
+    c.appendChild(el);
+  });
+}
+buildSA();
+
+function revealSA(i) {
+  document.getElementById(`sa-guide-${i}`).classList.add('visible');
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`panel-${name}`).classList.add('active');
+  const map = { terms: 0, mc: 1, sa: 2 };
+  document.querySelectorAll('.tab-btn')[map[name]].classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
